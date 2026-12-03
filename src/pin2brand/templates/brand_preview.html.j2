@@ -767,13 +767,30 @@
             {% endfor %}
           </div>
           <div class="pin-info">
+            {% set human_obs = rp.ai_observations | rejectattr('author', 'equalto', 'pin2brand-vision-math') | list %}
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="pill" style="font-size:0.65rem; padding:3px 8px;">{{ rp.contribution_role }}</span>
+              {% if rp.is_outlier %}
+              <span class="pill" style="font-size:0.65rem; padding:3px 8px; background:var(--brand-semantic-warning); color:#141210;">OUTLIER</span>
+              {% endif %}
+            </div>
+            {% if human_obs %}
+            <strong style="font-size:0.9rem;">{{ human_obs[-1].what_i_see[:110] }}{% if human_obs[-1].what_i_see | length > 110 %}...{% endif %}</strong>
+            <span style="font-size:0.72rem; color:var(--brand-text-secondary);">Pinterest alt: {{ rp.title }}</span>
+            {% else %}
             <strong style="font-size:0.92rem;">{{ rp.title }}</strong>
+            {% endif %}
             <div class="pin-tags">
               {% for tag in rp.visual_tags %}
               <span class="pin-tag">#{{ tag }}</span>
               {% endfor %}
             </div>
             <p style="margin:0; font-size:0.82rem; color:var(--brand-text-secondary);">{{ rp.why_it_matters }}</p>
+            {% if rp.is_outlier and rp.outlier_reason %}
+            <div class="pin-obs-box" style="border-left-color:var(--brand-semantic-warning);">
+              <strong>Outlier Warning:</strong> {{ rp.outlier_reason }}
+            </div>
+            {% endif %}
             {% for obs in rp.ai_observations %}
             <div class="pin-obs-box">
               <strong style="font-family:var(--brand-font-mono); font-size:0.7rem;">🤖 {{ obs.author }} ({{ obs.role }})</strong>
@@ -1028,7 +1045,10 @@
           <div class="swatch-meta">
             <strong>{{ label }} — {{ tok.name }}</strong>
             <span style="color: var(--brand-text-secondary); display:block; margin-bottom:4px;">{{ tok.role }}</span>
-            <code style="font-size:0.72rem;">Contrast ink: {{ tok.contrast_text_hex }}</code>
+            {% if tok.recommended_ui_ratio %}
+            <span style="font-family:var(--brand-font-mono); font-size:0.7rem; color:var(--brand-accent-secondary); display:block; margin-bottom:3px;">UI Budget: {{ tok.recommended_ui_ratio }}</span>
+            {% endif %}
+            <code style="font-size:0.72rem;">Contrast ink: {{ tok.contrast_text_hex }} (board share: {{ tok.usage_percentage }}%)</code>
           </div>
         </div>
         {% endfor %}

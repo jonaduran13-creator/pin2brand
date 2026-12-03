@@ -23,14 +23,14 @@ Use this skill whenever building UI screens, brand assets, or image prompts for 
 
 ## Step 3: Generate Cohesive Visual Assets
 When invoking an image generator (Midjourney, Flux, Imagen / Nano Banana), always wrap subject prompts with:
-- **Prefix:** `Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture`
-- **Suffix:** `anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting`
-- **Negative Prompt:** `modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart`
+- **Prefix:** `Artisanal Southwest desert folk art direction, deep iron-oxide terracotta red and rich matte ceramic cobalt blue mineral pigments`
+- **Suffix:** `anchored in roasted espresso charcoal and muted warm sandstone ochre tones, tactile sandstone grain, natural warm studio lighting`
+- **Negative Prompt:** `modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart, embedded hex text`
 - **Style Reference Images (`--sref`):** Use `contact_sheet.jpg` or `references/pin_01.jpg`.
 
 ## Step 4: Read & Enrich the Collaborative AI Visual Ledger
 Before finalizing any design or code, review what previous AI models observed across this board and its individual pins:
-- **[pin2brand-vision-math | color-math]:** Mathematical scan of 5 pins: tactile_organic surface character (grain=28.49), 70.61% earth tones, warm temperature, and angular silhouette geometry. (Use: CIELAB palette anchored on #32292A + #9B3822 + #5785C6; Shape language 'angular' (angularity=0.857) governing UI radii; Real high-pass surface grain overlay: assets/texture_grain.png; Real traced SVG motif wallpaper: assets/pattern_motifs.svg)
+- **[pin2brand-vision-math | color-math]:** Mathematical scan of 5 pins: tactile_organic surface character (grain=28.49), 70.61% earth tones, warm temperature, and angular silhouette geometry. (Use: CIELAB palette anchored on #32292A + #9B3822 + #5785C6; Shape language 'angular' (angularity=0.904) governing UI radii; Real high-pass surface grain overlay: assets/texture_grain.png; Real traced SVG motif wallpaper: assets/pattern_motifs.svg)
 - **[gemini-4-neon | art-direction]:** El tablero COYOTE BURGUER construye una identidad cohesiva de arte folk artesanal del desierto: siluetas angulosas de coyote y estrella de 8 puntas en rojo terracota, cerámica de barro con trazos azul cobalto y superficies minerales de cantera arenisca. (Use: Combinar geometría angular (radios 0px-6px, bordes 2px solid, sombras duras 4px 4px 0px) con la capa real de grano mineral (assets/texture_grain.png); Reservar terracota (#9B3822) para CTAs/foco principal, azul cobalto (#5785C6) para badges/etiquetas secundarias y carbón tierra (#32292A) + arena (#C3B4A5) para lienzos)
 
 If you spot additional motifs, textures, or constraints in `contact_sheet.jpg` or `references/pin_XX.jpg`, **append your own observation** (append-only) using `pin2brand observe` or the MCP tool `append_visual_observation`.

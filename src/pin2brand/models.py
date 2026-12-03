@@ -12,7 +12,11 @@ class ColorToken(BaseModel):
     name: str = Field(..., description="Descriptive human name, e.g. Warm Aged Cream")
     role: str = Field(..., description="UI and branding usage role")
     usage_percentage: float = Field(
-        ..., ge=0.0, le=100.0, description="Estimated share of visual area (0-100)"
+        ..., ge=0.0, le=100.0, description="Observed pixel share in source board images (0-100)"
+    )
+    recommended_ui_ratio: str = Field(
+        "",
+        description="Recommended 60-30-10 UI surface budget (e.g. '60% primary canvas', '8% primary CTAs')",
     )
     contrast_text_hex: str = Field(
         ..., description="WCAG AA+ readable foreground text hex on this color"
@@ -84,6 +88,25 @@ class ComponentGuidelines(BaseModel):
     badges: str
 
 
+class VoiceAndTone(BaseModel):
+    """Copywriting voice, sensory vocabulary, and anti-cliche rules for UI text."""
+
+    brand_voice: str = "Tactile, grounded, and direct"
+    copywriting_principles: list[str] = Field(default_factory=list)
+    allowed_vocabulary: list[str] = Field(default_factory=list)
+    forbidden_cliches: list[str] = Field(default_factory=list)
+
+
+class SpacingRhythm(BaseModel):
+    """Layout density and typographic scale rhythm."""
+
+    density: str = "balanced"  # "airy" | "balanced" | "dense_editorial"
+    base_unit_px: int = 8
+    type_scale_ratio: float = 1.25
+    section_padding: str = "64px 24px"
+    container_max_width: str = "1200px"
+
+
 class FrontendUIRules(BaseModel):
     """Design system tokens and rules consumed by coding agents."""
 
@@ -94,6 +117,8 @@ class FrontendUIRules(BaseModel):
     border_style: str = Field(..., description="CSS border specification, e.g. '2px solid #1E1B18'")
     shadow_style: str = Field(..., description="CSS box-shadow specification")
     layout_grid_style: str = Field(..., description="Layout density, grid, and framing guidance")
+    spacing_rhythm: SpacingRhythm = Field(default_factory=SpacingRhythm)
+    voice_and_tone: VoiceAndTone = Field(default_factory=VoiceAndTone)
     texture_and_effects: list[str] = Field(
         default_factory=list,
         description="Surface treatments like grain, halftone dots, stamps, or paper textures",
@@ -157,6 +182,12 @@ class ReferencePin(BaseModel):
     dominant_hex_colors: list[str] = Field(default_factory=list)
     visual_tags: list[str] = Field(default_factory=list)
     why_it_matters: str
+    contribution_role: str = Field(
+        "chromatic_anchor",
+        description="surface_texture | symbol_and_silhouette | accent_contrast | ornamental_detail | chromatic_anchor | outlier_accent",
+    )
+    is_outlier: bool = False
+    outlier_reason: str = ""
     ai_observations: list[VisualObservation] = Field(
         default_factory=list,
         description="Cumulative append-only observations written by AI models that inspected this pin",
@@ -264,13 +295,16 @@ class ExtractedColorCluster(BaseModel):
 
 
 class PinColorSummary(BaseModel):
-    """Per-pin mathematical color and texture summary."""
+    """Per-pin mathematical color, texture, and coherence summary."""
 
     pin_id: str
     index: int
     local_path: str
     dominant_hex_colors: list[str]
     texture_score: float = 0.0
+    board_delta_e: float = 0.0
+    is_outlier: bool = False
+    outlier_reason: str = ""
 
 
 class BoardMathReport(BaseModel):

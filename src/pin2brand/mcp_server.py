@@ -14,7 +14,7 @@ except ImportError:  # mcp < 2.0 fallback
     from mcp.server.fastmcp import FastMCP as MCPServer  # type: ignore[no-redef]
 
 from .exporter import run_pin2brand_pipeline
-from .synthesizer import append_observation_to_board
+from .synthesizer import append_observation_to_board, refine_board_identity
 
 mcp = MCPServer("pin2brand")
 
@@ -127,6 +127,42 @@ async def append_visual_observation(
         "project_name": manifest.project_name,
         "target": f"pin_{pin_index}" if pin_index is not None else "board",
         "board_observations_count": len(manifest.board_observations),
+        "artifacts": {k: str(v.resolve()) for k, v in artifacts.items()},
+    }
+
+
+@mcp.tool()
+async def refine_visual_identity(
+    board_dir: str,
+    author: str,
+    archetype: str | None = None,
+    summary: str | None = None,
+    display_font: str | None = None,
+    section_font: str | None = None,
+    body_font: str | None = None,
+    mono_font: str | None = None,
+    brand_voice: str | None = None,
+    mood_keywords: list[str] | None = None,
+) -> dict[str, Any]:
+    """0-API-Key refinement tool: update archetype, fonts, brand voice, or keywords after inspecting contact_sheet.jpg."""
+    safe_dir = _resolve_safe_workspace_dir(board_dir)
+    manifest, artifacts = await asyncio.to_thread(
+        refine_board_identity,
+        board_dir=safe_dir,
+        author=author,
+        archetype=archetype,
+        summary=summary,
+        display_font=display_font,
+        section_font=section_font,
+        body_font=body_font,
+        mono_font=mono_font,
+        brand_voice=brand_voice,
+        mood_keywords=mood_keywords,
+    )
+    return {
+        "project_name": manifest.project_name,
+        "archetype": manifest.frontend_ui_rules.aesthetic_archetype,
+        "google_fonts_import_url": manifest.typography.google_fonts_import_url,
         "artifacts": {k: str(v.resolve()) for k, v in artifacts.items()},
     }
 

@@ -13,7 +13,7 @@ from rich.table import Table
 
 from .exporter import run_pin2brand_pipeline
 from .scraper import BoardAccessError
-from .synthesizer import append_observation_to_board
+from .synthesizer import append_observation_to_board, refine_board_identity
 
 app = typer.Typer(
     name="pin2brand",
@@ -151,6 +151,42 @@ def observe(
     console.print(
         f"[bold green]Observation recorded![/bold green] Author: [cyan]{author}[/cyan] -> {target_label}\n"
         f"Synced visual-identity.json, AGENTS.md, SKILL.md, DESIGN_SYSTEM.md & brand-preview.html."
+    )
+
+
+@app.command()
+def refine(
+    board_dir: Path = typer.Argument(..., help="Path to an existing Pin2Brand output folder"),
+    author: str = typer.Option(..., "--author", "-a", help="Chat agent or designer signing the refinement"),
+    archetype: Optional[str] = typer.Option(None, "--archetype", help="Updated aesthetic archetype"),
+    summary: Optional[str] = typer.Option(None, "--summary", help="Updated brand essence summary"),
+    display_font: Optional[str] = typer.Option(None, "--display-font", help="Google Fonts display family"),
+    section_font: Optional[str] = typer.Option(None, "--section-font", help="Google Fonts section heading family"),
+    body_font: Optional[str] = typer.Option(None, "--body-font", help="Google Fonts body family"),
+    mono_font: Optional[str] = typer.Option(None, "--mono-font", help="Google Fonts monospace family"),
+    voice: Optional[str] = typer.Option(None, "--voice", help="Updated brand voice description"),
+) -> None:
+    """0-API-Key refinement: let a chat agent who inspected contact_sheet.jpg upgrade archetype, fonts, or voice."""
+    try:
+        manifest, _artifacts = refine_board_identity(
+            board_dir=board_dir,
+            author=author,
+            archetype=archetype,
+            summary=summary,
+            display_font=display_font,
+            section_font=section_font,
+            body_font=body_font,
+            mono_font=mono_font,
+            brand_voice=voice,
+        )
+    except Exception as exc:
+        console.print(f"[bold red]Refine Error:[/bold red] {exc}")
+        raise typer.Exit(code=1)
+
+    console.print(
+        f"[bold green]Refined![/bold green] Updated '{manifest.project_name}' by [cyan]{author}[/cyan].\n"
+        f"Archetype: [yellow]{manifest.frontend_ui_rules.aesthetic_archetype}[/yellow] | "
+        f"Display Font: [magenta]{manifest.typography.display_heading.family_recommended}[/magenta]"
     )
 
 

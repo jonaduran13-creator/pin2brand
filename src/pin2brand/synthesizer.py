@@ -26,29 +26,44 @@ from .models import (
     PromptUseCaseTemplates,
     ReferencePin,
     ScrapedBoard,
+    SpacingRhythm,
     TypographyRule,
     TypographySystem,
     VisualIdentityManifest,
     VisualObservation,
+    VoiceAndTone,
 )
-from .vision_math import delta_e_ciede2000, hex_to_rgb, wcag_contrast_ratio
+from .vision_math import (
+    delta_e_ciede2000,
+    hex_to_pigment_description,
+    hex_to_rgb,
+    wcag_contrast_ratio,
+)
+
+HEX_IN_TEXT_RE = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
+
+
+def _strip_hex_for_image_prompt(text: str) -> str:
+    """Replace raw #HEX literals in image-generation prompts with natural pigment descriptions."""
+    return HEX_IN_TEXT_RE.sub(lambda m: hex_to_pigment_description(m.group(0)), text)
+
 
 SYSTEM_PROMPT = """You are a Staff Design Systems Architect and Creative Director.
 You are given:
 1. A numbered Contact Sheet (contact_sheet.jpg) of Pinterest inspiration pins (#1..#N) with their mathematical HEX swatches.
 2. High-resolution individual pins from the board to inspect fine textures, typography, photography lighting, and illustration styles.
-3. The mathematical CIELAB K-Means color clusters, percentages, temperatures, texture grain score, extracted SVG shape language, and WCAG contrast metrics.
+3. The mathematical CIELAB K-Means color clusters, percentages, temperatures, texture grain score, extracted SVG shape language, outlier flags, and WCAG contrast metrics.
 4. Pin titles, metadata, and ANY prior visual observations written by previous AI models (if present).
 
 Your job is to compile a cohesive, agent-ready Visual Identity Manifest (strict JSON matching the schema):
-- COLOR SYSTEM: Ground your palette in the mathematical CIELAB HEX values provided! Assign them to semantic UI roles (background_primary, background_secondary, surface_card, text_primary, text_secondary, accent_primary, accent_secondary, semantic_warning, semantic_success). Ensure WCAG AA contrast (>= 4.5:1) between text and backgrounds. Define forbidden_colors that violate the board's vibe.
+- COLOR SYSTEM: Ground your palette in the mathematical CIELAB HEX values provided! Assign them to semantic UI roles (background_primary, background_secondary, surface_card, text_primary, text_secondary, accent_primary, accent_secondary, semantic_warning, semantic_success). Populate `recommended_ui_ratio` using the 60-30-10 UI rule (distinct from `usage_percentage`, which is photo pixel share). Ensure WCAG AA contrast (>= 4.5:1). Define forbidden_colors.
 - TYPOGRAPHY: Infer the typography style seen in or matching the board's visual heritage, and map it to REAL, FREE Google Fonts. Provide a valid Google Fonts CSS2 URL importing all recommended families.
-- FRONTEND UI RULES: Translate the visual mood and extracted shape_language into concrete CSS tokens (border_radius_tokens, border_style, exact box-shadow CSS, layout_grid_style, textures/grain/halftone effects) and explicit component_guidelines + anti_patterns so front-end coding agents avoid generic Tailwind defaults.
-- GENERATIVE AI PROMPTS: Produce rich, copy-pasteable prompt prefixes, suffixes, negative prompts, Midjourney parameters, and 4 use-case templates tailored to the board's exact medium, lighting, color palette, and texture.
+- FRONTEND UI RULES: Translate the visual mood and extracted shape_language into concrete CSS tokens (border_radius_tokens, border_style, exact box-shadow CSS, layout_grid_style, spacing_rhythm, voice_and_tone with allowed_vocabulary & forbidden_cliches, textures/grain/halftone effects) and explicit component_guidelines + anti_patterns.
+- GENERATIVE AI PROMPTS: NEVER put raw #HEX codes in image prompts — translate colors into pigment/material language (e.g., "burnt iron-oxide terracotta", "matte ceramic cobalt blue"). Keep `hero_photography` strictly photographic (camera/lighting/materiality) and `brand_mascot_illustration` strictly illustrative/print-craft (never mix contradictory mediums).
 - COLLABORATIVE AI VISUAL LEDGER (CRITICAL):
-  - For EACH pin (#1..#N), populate `ai_observations` with a signed `VisualObservation` describing literally WHAT YOU SEE in that image (objects, craft materials, textures, motifs, composition, lighting), `usable_elements` (what downstream coding/design/image AIs should extract and use from it), and `avoid`.
-  - For the whole board, populate `board_observations` with a holistic `VisualObservation` synthesizing how the pins work together as a unified visual language.
-  - If prior AI observations are provided in the prompt, DO NOT erase or contradict them blindly — build upon them with new details you notice."""
+  - For EACH pin (#1..#N), populate `ai_observations` with a signed `VisualObservation` describing literally WHAT YOU SEE in that image (objects, craft materials, textures, motifs, composition, lighting), `usable_elements`, and `avoid`.
+  - For the whole board, populate `board_observations` with a holistic `VisualObservation`.
+  - If prior AI observations are provided in the prompt, DO NOT erase them — build upon them with new details you notice."""
 
 CAPTION_STOPWORDS = {
     "the", "and", "for", "with", "pin", "reference", "board", "design", "ideas",
@@ -244,6 +259,7 @@ def _cluster_to_token(
     cluster: ExtractedColorCluster,
     name: str,
     role: str,
+    recommended_ui_ratio: str = "10% focal accents",
 ) -> ColorToken:
     safe_contrast = _ensure_contrast_pair(cluster.best_contrast_text, cluster.hex, prefer_dark=True)
     return ColorToken(
@@ -251,6 +267,7 @@ def _cluster_to_token(
         name=name,
         role=role,
         usage_percentage=cluster.percentage,
+        recommended_ui_ratio=recommended_ui_ratio,
         contrast_text_hex=safe_contrast,
     )
 
@@ -468,6 +485,12 @@ def _synthesize_heuristic(
         radii = BorderRadiusTokens(sm="2px", md="6px", lg="10px", pill="9999px")
         shadow_style = f"{offset_px}px {offset_px}px 0px {'#14110F' if is_dark_dominant else text_pri_hex}"
 
+    p_bg = hex_to_pigment_description(primary_bg_hex)
+    p_sec = hex_to_pigment_description(secondary_bg_hex)
+    p_acc1 = hex_to_pigment_description(accent_1.hex)
+    p_acc2 = hex_to_pigment_description(accent_2.hex)
+    p_ink = hex_to_pigment_description(text_pri_hex)
+
     if is_folk_desert_craft:
         archetype = (
             "Artisanal Desert Folk & Handcrafted Street-Food Identity"
@@ -516,17 +539,30 @@ def _synthesize_heuristic(
             "Do NOT use sterile pure #FFFFFF backgrounds — always use warm sandstone/adobe cream or deep earth charcoal",
             "Do NOT use generic stock-photo icons; use bold folk-art silhouettes and stamp borders",
         ]
-        style_prefix = (
-            "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, "
-            "hand-printed linocut & ceramic texture"
+        voice_and_tone = VoiceAndTone(
+            brand_voice="Earthy, bold, unpretentious craft — speaks with the warmth of handmade clay, open fire, and desert folklore.",
+            copywriting_principles=[
+                "Use concrete sensory words (fired clay, mesquite, hand-stamped, iron, mineral) over abstract buzzwords.",
+                "Keep headlines punchy (2-5 words) like stamped woodblock signs.",
+                "Pair prices and batch numbers with monospace stamps.",
+            ],
+            allowed_vocabulary=["handcrafted", "kiln-fired", "mineral", "earth", "small-batch", "stamped", "charred", "open-fire"],
+            forbidden_cliches=["elevate your experience", "next-gen", "seamless synergy", "world-class", "artisanal perfection"],
         )
-        style_suffix = (
-            f"anchored in {primary_bg_hex} earth, {accent_1.hex} burnt terracotta, and {accent_2.hex} cobalt slate, "
-            "tactile sandstone grain, natural warm studio lighting"
+        spacing_rhythm = SpacingRhythm(density="balanced", base_unit_px=8, type_scale_ratio=1.33, section_padding="64px 24px", container_max_width="1220px")
+        style_prefix = f"Artisanal Southwest desert folk art direction, {p_acc1} and {p_acc2} mineral pigments"
+        style_suffix = f"anchored in {p_bg} and {p_sec} tones, tactile sandstone grain, natural warm studio lighting"
+        photo_prompt = (
+            f"Editorial food and craft product photography, warm directional natural sunlight, {p_acc1} clay tableware "
+            f"on {p_sec} sandstone surface with {p_acc2} ceramic glaze accents, shallow depth of field, 50mm lens, organic film grain"
+        )
+        illus_prompt = (
+            f"Hand-carved folk-art linocut and block-print illustration, bold {p_acc1} and {p_acc2} flat spot pigments "
+            f"on {p_sec} uncoated paper, distressed woodblock ink stamp edges, flat 2D graphic composition"
         )
         neg_prompt = (
             "modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, "
-            "sterile white background, generic stock clipart"
+            "sterile white background, generic stock clipart, embedded hex text"
         )
     elif is_editorial:
         archetype = (
@@ -574,9 +610,21 @@ def _synthesize_heuristic(
             "Do NOT overcrowd cards with heavy multi-color pills or cartoon shadows",
             "Do NOT use heavy slab-serifs that break the quiet editorial proportion",
         ]
-        style_prefix = f"Contemporary minimalist editorial art direction, studio photography, {report.overall_temperature} tonal harmony"
-        style_suffix = f"anchored by {primary_bg_hex} and {accent_1.hex}, soft directional light, tactile uncoated paper feel"
-        neg_prompt = "cheap clipart, oversaturated HDR, neon glow, loud comic borders"
+        voice_and_tone = VoiceAndTone(
+            brand_voice="Quietly confident, architectural, and precise — lets material quality and whitespace speak.",
+            copywriting_principles=[
+                "Write concise, declarative sentences; avoid exclamation marks.",
+                "Highlight provenance, weight, texture, and craft details.",
+            ],
+            allowed_vocabulary=["curated", "uncoated", "precision", "studio", "archive", "tactile", "restrained"],
+            forbidden_cliches=["game-changer", "revolutionary", "unleash", "supercharge"],
+        )
+        spacing_rhythm = SpacingRhythm(density="airy", base_unit_px=8, type_scale_ratio=1.33, section_padding="88px 32px", container_max_width="1160px")
+        style_prefix = f"Contemporary minimalist editorial art direction, {p_bg} and {p_acc1} tonal harmony"
+        style_suffix = f"paired with {p_sec} and {p_acc2} accents, soft directional natural light, tactile uncoated paper feel"
+        photo_prompt = f"Minimalist architectural studio photography, soft diffused window light, {p_bg} backdrop with {p_acc1} subject focus, medium format 80mm lens, fine grain"
+        illus_prompt = f"Minimalist fine-line editorial spot illustration, {p_ink} ink on {p_bg} cotton paper with subtle {p_acc1} accent fill, flat graphic print"
+        neg_prompt = "cheap clipart, oversaturated HDR, neon glow, loud comic borders, embedded hex text"
     elif is_food_street or (report.overall_temperature == "warm" and report.average_saturation >= 0.25):
         archetype = "Retro Street-Food Diner / Bold Analog Graphic Identity"
         display_font = TypographyRule(
@@ -621,9 +669,21 @@ def _synthesize_heuristic(
             "Do NOT use blurry soft drop shadows (use hard offset print shadows)",
             "Do NOT use sterile pure #FFFFFF/#000000 when warm cream/charcoal tokens are present",
         ]
-        style_prefix = f"Analog retro street-food editorial aesthetic, bold screenprint graphic design, {report.overall_temperature} palette"
-        style_suffix = f"palette of {primary_bg_hex}, {accent_1.hex}, and {accent_2.hex}, tactile paper grain, halftone print texture, crisp graphic contrast"
-        neg_prompt = "generic corporate SaaS, neon cyberpunk, glossy plastic 3D render, sterile minimalist stock photo, blurry pastel gradient"
+        voice_and_tone = VoiceAndTone(
+            brand_voice="Loud, appetizing, street-smart retro diner energy — punchy menu callouts and zero corporate fluff.",
+            copywriting_principles=[
+                "Lead with flavor, crunch, heat, and time-of-day urgency.",
+                "Use diner-ticket abbreviations and bold uppercase badges.",
+            ],
+            allowed_vocabulary=["crispy", "charred", "hot off the grill", "house-made", "late-night", "double", "fresh"],
+            forbidden_cliches=["elevate your palate", "culinary journey", "gourmet synergy"],
+        )
+        spacing_rhythm = SpacingRhythm(density="dense_editorial", base_unit_px=8, type_scale_ratio=1.25, section_padding="56px 24px", container_max_width="1240px")
+        style_prefix = f"Analog retro street-food aesthetic, {p_acc1} and {p_acc2} spot pigments"
+        style_suffix = f"over {p_bg} and {p_sec} surfaces, tactile paper grain, crisp contrast"
+        photo_prompt = f"Direct-flash editorial street-food photography, juicy textured closeup wrapped in {p_bg} wax paper with {p_acc1} and {p_acc2} packaging accents, 35mm Kodachrome film grain"
+        illus_prompt = f"Retro 70s screenprint mascot illustration, bold {p_ink} ink outlines, {p_acc1} and {p_acc2} halftone fills on {p_bg} paper"
+        neg_prompt = "generic corporate SaaS, neon cyberpunk, glossy plastic 3D render, sterile minimalist stock photo, embedded hex text"
     else:
         archetype = "Neo-Graphic Visual System / Bold Tactile Brand"
         display_font = TypographyRule(
@@ -663,9 +723,18 @@ def _synthesize_heuristic(
             "Do NOT fall back to default Tailwind indigo/slate SaaS templates",
             "Do NOT ignore the extracted accent hierarchy",
         ]
-        style_prefix = f"Cohesive graphic brand identity, bold art direction, {report.overall_temperature} color palette"
-        style_suffix = f"featuring {accent_1.hex} and {accent_2.hex} accents over {primary_bg_hex}, tactile print finish"
-        neg_prompt = "generic stock template, muddy colors, low contrast, watermark"
+        voice_and_tone = VoiceAndTone(
+            brand_voice="Confident, expressive, and design-forward — crisp hierarchy with tactile personality.",
+            copywriting_principles=["Keep headlines scannable and concrete.", "Use active verbs in CTAs."],
+            allowed_vocabulary=["crafted", "bold", "tactile", "built", "signature"],
+            forbidden_cliches=["next-generation solution", "all-in-one platform", "leverage"],
+        )
+        spacing_rhythm = SpacingRhythm(density="balanced", base_unit_px=8, type_scale_ratio=1.25, section_padding="64px 24px", container_max_width="1200px")
+        style_prefix = f"Cohesive graphic brand identity, {p_acc1} and {p_acc2} accents"
+        style_suffix = f"anchored on {p_bg} and {p_sec} surfaces, natural directional light, tactile finish"
+        photo_prompt = f"Contemporary studio product photography on {p_bg} surface with {p_acc1} and {p_acc2} props, crisp directional lighting, 50mm lens"
+        illus_prompt = f"Modern graphic screenprint illustration, {p_acc1} and {p_acc2} flat pigments over {p_bg} paper, crisp vector-print edges"
+        neg_prompt = "generic stock template, muddy colors, low contrast, watermark, embedded hex text"
 
     fonts_url = _build_google_fonts_url(
         [
@@ -684,6 +753,7 @@ def _synthesize_heuristic(
             name="Primary Canvas",
             role="Main page background and negative space",
             usage_percentage=round(primary_bg_pct, 2),
+            recommended_ui_ratio="60% primary canvas & negative space",
             contrast_text_hex=_ensure_contrast_pair(text_pri_hex, primary_bg_hex, not is_dark_dominant),
         ),
         background_secondary=ColorToken(
@@ -691,6 +761,7 @@ def _synthesize_heuristic(
             name="Contrast Band Canvas",
             role="High-contrast dark/inverted bands, footers, and feature callouts",
             usage_percentage=round(secondary_bg_pct, 2),
+            recommended_ui_ratio="15% inverted contrast bands & footers",
             contrast_text_hex=_ensure_contrast_pair(
                 primary_bg_hex if not is_dark_dominant else text_pri_hex,
                 secondary_bg_hex,
@@ -702,6 +773,7 @@ def _synthesize_heuristic(
             name="Elevated Surface",
             role="Cards, menu tiles, and interactive containers",
             usage_percentage=15.0,
+            recommended_ui_ratio="15% elevated cards & containers",
             contrast_text_hex=_ensure_contrast_pair(text_pri_hex, surface_hex, not is_dark_dominant),
         ),
         text_primary=ColorToken(
@@ -709,6 +781,7 @@ def _synthesize_heuristic(
             name="Primary Ink",
             role="Headings, body copy, and crisp borders",
             usage_percentage=12.0,
+            recommended_ui_ratio="Typography & crisp structural ink",
             contrast_text_hex=primary_bg_hex,
         ),
         text_secondary=ColorToken(
@@ -716,19 +789,21 @@ def _synthesize_heuristic(
             name="Secondary Ink",
             role="Captions, metadata, and subdued labels",
             usage_percentage=6.0,
+            recommended_ui_ratio="Metadata, captions & secondary labels",
             contrast_text_hex=primary_bg_hex,
         ),
         accent_primary=_cluster_to_token(
-            accent_1, "Hero Accent", "Primary CTAs, key brand marks, and focal highlights"
+            accent_1, "Hero Accent", "Primary CTAs, key brand marks, and focal highlights", "7% primary CTAs & focal highlights"
         ),
         accent_secondary=_cluster_to_token(
-            accent_2, "Supporting Accent", "Badges, secondary tags, stickers, and hover states"
+            accent_2, "Supporting Accent", "Badges, secondary tags, stickers, and hover states", "3% badges, pills & secondary tags"
         ),
         semantic_warning=ColorToken(
             hex="#D97706",
             name="Warm Amber Alert",
             role="Warnings and limited-time callouts",
             usage_percentage=1.0,
+            recommended_ui_ratio="<1% alert & urgency states",
             contrast_text_hex=_ensure_contrast_pair("#141210", "#D97706", prefer_dark=True),
         ),
         semantic_success=ColorToken(
@@ -736,6 +811,7 @@ def _synthesize_heuristic(
             name="Verified Green",
             role="Confirmations and active status tags",
             usage_percentage=1.0,
+            recommended_ui_ratio="<1% confirmation states",
             contrast_text_hex=_ensure_contrast_pair("#FAF8F5", "#15803D", prefer_dark=False),
         ),
         color_harmony_notes=(
@@ -756,6 +832,8 @@ def _synthesize_heuristic(
         border_style=border_style,
         shadow_style=shadow_style,
         layout_grid_style="Asymmetric editorial bento grid with bold bordered containers and tactile surface contrast.",
+        spacing_rhythm=spacing_rhythm,
+        voice_and_tone=voice_and_tone,
         texture_and_effects=textures,
         component_guidelines=ComponentGuidelines(
             buttons=f"Solid {accent_1.hex} fill with {accent_1.best_contrast_text} bold uppercase label, {border_style}, {shadow_style}; shift -2px/-2px on hover.",
@@ -773,24 +851,51 @@ def _synthesize_heuristic(
         negative_prompt=neg_prompt,
         midjourney_parameters="--v 6.1 --stylize 250 --ar 4:5",
         use_case_templates=PromptUseCaseTemplates(
-            hero_photography=f"{style_prefix}, signature hero shot on raw sandstone & handcrafted ceramic tableware, warm directional lighting, {style_suffix}",
-            brand_mascot_illustration=f"{style_prefix}, folk-art mascot illustration, bold block-print terracotta and cobalt linework, distressed ink stamp feel, {style_suffix}",
-            seamless_background_texture=f"Seamless tileable surface texture, raw adobe sandstone and unglazed terracotta clay grain in {primary_bg_hex} and {accent_1.hex}, macro top-down",
-            ui_icon_sticker=f"Hand-stamped woodblock badge icon, thick {text_pri_hex} ink outline, {accent_1.hex} terracotta and {accent_2.hex} cobalt spot colors, isolated",
+            hero_photography=_strip_hex_for_image_prompt(photo_prompt),
+            brand_mascot_illustration=_strip_hex_for_image_prompt(illus_prompt),
+            seamless_background_texture=_strip_hex_for_image_prompt(
+                f"Seamless tileable surface texture, tactile {p_bg} and {p_sec} mineral grain with subtle {p_acc1} pigment flecks, macro top-down lighting"
+            ),
+            ui_icon_sticker=_strip_hex_for_image_prompt(
+                f"Hand-stamped woodblock badge icon, thick {p_ink} ink outline, {p_acc1} and {p_acc2} spot pigments, isolated on {p_bg} paper"
+            ),
         ),
     )
 
     now_iso = datetime.now(timezone.utc).isoformat()
     summary_map = {s.pin_id: s for s in report.pin_summaries}
     motif_by_pin = {m.source_pin_index: m for m in report.visual_assets.motifs}
+    surface_pin_indices = {t.source_pin_index for t in report.visual_assets.textures if t.kind == "surface"}
     ref_pins: list[ReferencePin] = []
     for p in board.pins:
         p_sum = summary_map.get(p.pin_id)
         v_tags, rationale = _infer_pin_visual_tags(p.title, p.description, p_sum)
         rel_path = f"references/{Path(p.local_path).name}" if p.local_path else ""
+
+        # Classify explicit contribution role + outlier status
+        is_outlier = bool(p_sum and p_sum.is_outlier)
+        outlier_reason = p_sum.outlier_reason if p_sum else ""
+        if is_outlier:
+            contrib_role = "outlier_accent"
+        elif p.index in surface_pin_indices or (p_sum and p_sum.texture_score >= 38.0):
+            contrib_role = "surface_texture"
+        elif p.index in motif_by_pin and (not p_sum or p_sum.texture_score < 28.0):
+            contrib_role = "symbol_and_silhouette"
+        elif p_sum and p_sum.dominant_hex_colors:
+            lead_rgb = hex_to_rgb(p_sum.dominant_hex_colors[0])
+            if min(delta_e_ciede2000(lead_rgb, accent_1.rgb), delta_e_ciede2000(lead_rgb, accent_2.rgb)) < 22.0:
+                contrib_role = "accent_contrast"
+            elif p.index in motif_by_pin:
+                contrib_role = "ornamental_detail"
+            else:
+                contrib_role = "chromatic_anchor"
+        else:
+            contrib_role = "chromatic_anchor"
+
         motif_note = ""
         usable_pin_items = [
-            f"Color anchor: {', '.join(p_sum.dominant_hex_colors)}" if p_sum and p_sum.dominant_hex_colors else "Palette anchor"
+            f"Role={contrib_role}",
+            f"Color anchor: {', '.join(p_sum.dominant_hex_colors)}" if p_sum and p_sum.dominant_hex_colors else "Palette anchor",
         ]
         if p.index in motif_by_pin:
             m = motif_by_pin[p.index]
@@ -798,14 +903,16 @@ def _synthesize_heuristic(
             usable_pin_items.append(f"Reusable traced silhouette {m.svg_file} (angularity={m.angularity})")
         if p_sum and p_sum.texture_score >= 30.0:
             usable_pin_items.append(f"High-grain surface texture reference (Laplacian={p_sum.texture_score})")
+        if is_outlier:
+            usable_pin_items.append(f"Outlier alert: ΔE00={p_sum.board_delta_e}")
 
         math_pin_obs = VisualObservation(
             author="pin2brand-vision-math",
             role="color-math",
             timestamp=now_iso,
-            what_i_see=f"Pin #{p.index} ('{p.title}'): {rationale}{motif_note}",
+            what_i_see=f"Pin #{p.index} [{contrib_role}]: {rationale}{motif_note}",
             usable_elements=usable_pin_items,
-            avoid=[],
+            avoid=[outlier_reason] if is_outlier else [],
         )
         ref_pins.append(
             ReferencePin(
@@ -815,7 +922,10 @@ def _synthesize_heuristic(
                 local_path=rel_path,
                 dominant_hex_colors=p_sum.dominant_hex_colors if p_sum else [],
                 visual_tags=v_tags,
-                why_it_matters=f"Pin #{p.index}: {rationale}",
+                why_it_matters=f"Pin #{p.index} ({contrib_role}): {rationale}",
+                contribution_role=contrib_role,
+                is_outlier=is_outlier,
+                outlier_reason=outlier_reason,
                 ai_observations=[math_pin_obs],
             )
         )
@@ -872,13 +982,20 @@ def _merge_observations(
     prior: list[VisualObservation],
     incoming: list[VisualObservation],
 ) -> list[VisualObservation]:
-    """Append-only merge of VisualObservations, deduplicating identical (author, what_i_see) entries."""
+    """Merge VisualObservations: upsert automated 'pin2brand-vision-math' snapshots, append-only for AI models."""
     merged: list[VisualObservation] = list(prior)
-    seen = {(obs.author.strip().lower(), obs.what_i_see.strip().lower()) for obs in merged}
     for obs in incoming:
-        key = (obs.author.strip().lower(), obs.what_i_see.strip().lower())
-        if key not in seen and obs.what_i_see.strip():
-            seen.add(key)
+        if not obs.what_i_see.strip():
+            continue
+        author_key = obs.author.strip().lower()
+        if author_key == "pin2brand-vision-math":
+            # Replace previous automated math snapshot so re-runs don't spam duplicate math logs
+            merged = [m for m in merged if m.author.strip().lower() != "pin2brand-vision-math"]
+            merged.insert(0, obs)
+            continue
+        seen = {(m.author.strip().lower(), m.what_i_see.strip().lower()) for m in merged}
+        key = (author_key, obs.what_i_see.strip().lower())
+        if key not in seen:
             merged.append(obs)
     return merged
 
@@ -967,6 +1084,17 @@ def _reconcile_manifest_pins(
                     if llm_rp and llm_rp.why_it_matters
                     else f"Pin #{p.index}: {fallback_why}"
                 ),
+                contribution_role=(
+                    llm_rp.contribution_role
+                    if llm_rp and llm_rp.contribution_role
+                    else ("outlier_accent" if (p_sum and p_sum.is_outlier) else "chromatic_anchor")
+                ),
+                is_outlier=bool(p_sum.is_outlier) if p_sum else bool(llm_rp and llm_rp.is_outlier),
+                outlier_reason=(
+                    p_sum.outlier_reason
+                    if p_sum and p_sum.outlier_reason
+                    else (llm_rp.outlier_reason if llm_rp else "")
+                ),
                 ai_observations=merged_pin_obs,
             )
         )
@@ -992,6 +1120,14 @@ def _reconcile_manifest_pins(
             manifest.typography.monospace_accent.family_recommended,
         ]
     )
+    # Guarantee no raw #HEX literals leak into generative image prompts
+    gp = manifest.generative_ai_prompts
+    gp.global_style_prefix = _strip_hex_for_image_prompt(gp.global_style_prefix)
+    gp.global_style_suffix = _strip_hex_for_image_prompt(gp.global_style_suffix)
+    gp.use_case_templates.hero_photography = _strip_hex_for_image_prompt(gp.use_case_templates.hero_photography)
+    gp.use_case_templates.brand_mascot_illustration = _strip_hex_for_image_prompt(gp.use_case_templates.brand_mascot_illustration)
+    gp.use_case_templates.seamless_background_texture = _strip_hex_for_image_prompt(gp.use_case_templates.seamless_background_texture)
+    gp.use_case_templates.ui_icon_sticker = _strip_hex_for_image_prompt(gp.use_case_templates.ui_icon_sticker)
     return manifest
 
 
@@ -1218,6 +1354,93 @@ def append_observation_to_board(
         target_pin.ai_observations = _merge_observations(target_pin.ai_observations, [obs])
     else:
         manifest.board_observations = _merge_observations(manifest.board_observations, [obs])
+
+    cs_path = board_dir / "contact_sheet.jpg"
+    artifacts = export_brand_kit(
+        manifest=manifest,
+        output_dir=board_dir,
+        contact_sheet_path=cs_path if cs_path.exists() else None,
+    )
+    return manifest, artifacts
+
+
+def refine_board_identity(
+    board_dir: Path,
+    author: str,
+    archetype: str | None = None,
+    summary: str | None = None,
+    display_font: str | None = None,
+    section_font: str | None = None,
+    body_font: str | None = None,
+    mono_font: str | None = None,
+    brand_voice: str | None = None,
+    mood_keywords: list[str] | None = None,
+) -> tuple[VisualIdentityManifest, dict[str, Path]]:
+    """0-API-Key refinement: lets a chat agent who inspected contact_sheet.jpg upgrade archetype, fonts, voice & keywords."""
+    from .exporter import export_brand_kit
+
+    clean_author = author.strip()
+    if not clean_author:
+        raise ValueError("Refinement `author` cannot be empty.")
+
+    manifest_path = board_dir / "visual-identity.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(
+            f"No visual-identity.json found in {board_dir}. Run `pin2brand analyze` first."
+        )
+
+    manifest = VisualIdentityManifest.model_validate_json(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    changed: list[str] = []
+
+    if archetype and archetype.strip():
+        manifest.frontend_ui_rules.aesthetic_archetype = archetype.strip()
+        changed.append(f"archetype='{archetype.strip()}'")
+    if summary and summary.strip():
+        manifest.brand_essence_summary = summary.strip()
+        changed.append("brand_essence_summary")
+    if display_font and display_font.strip():
+        manifest.typography.display_heading.family_recommended = display_font.strip()
+        changed.append(f"display_font='{display_font.strip()}'")
+    if section_font and section_font.strip():
+        manifest.typography.section_heading.family_recommended = section_font.strip()
+        changed.append(f"section_font='{section_font.strip()}'")
+    if body_font and body_font.strip():
+        manifest.typography.body_copy.family_recommended = body_font.strip()
+        changed.append(f"body_font='{body_font.strip()}'")
+    if mono_font and mono_font.strip():
+        manifest.typography.monospace_accent.family_recommended = mono_font.strip()
+        changed.append(f"mono_font='{mono_font.strip()}'")
+    if brand_voice and brand_voice.strip():
+        manifest.frontend_ui_rules.voice_and_tone.brand_voice = brand_voice.strip()
+        changed.append("brand_voice")
+    if mood_keywords:
+        cleaned_kws = [k.strip() for k in mood_keywords if k.strip()]
+        if cleaned_kws:
+            manifest.mood_keywords = cleaned_kws
+            changed.append("mood_keywords")
+
+    if not changed:
+        raise ValueError("Provide at least one field to refine (archetype, summary, font, brand_voice, or mood_keywords).")
+
+    manifest.typography.google_fonts_import_url = _build_google_fonts_url(
+        [
+            manifest.typography.display_heading.family_recommended,
+            manifest.typography.section_heading.family_recommended,
+            manifest.typography.body_copy.family_recommended,
+            manifest.typography.monospace_accent.family_recommended,
+        ]
+    )
+    obs = VisualObservation(
+        author=clean_author,
+        role="art-direction",
+        timestamp=datetime.now(timezone.utc).isoformat(),
+        what_i_see=f"Refined identity metadata via 0-API-key visual inspection ({', '.join(changed)}).",
+        usable_elements=[f"Updated {c}" for c in changed],
+        avoid=[],
+    )
+    manifest.board_observations = _merge_observations(manifest.board_observations, [obs])
 
     cs_path = board_dir / "contact_sheet.jpg"
     artifacts = export_brand_kit(

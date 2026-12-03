@@ -295,12 +295,46 @@ def test_real_assets_and_collaborative_ai_ledger(tmp_path: Path) -> None:
     assert any(o.author == "claude-sonnet" for o in m3.reference_pins[0].ai_observations)
     assert any(o.author == "gemini-4-neon" for o in m3.board_observations)
 
-    # Re-running analyze on the same output_root MUST preserve prior AI observations (append-only!)
+    # Re-running analyze on the same output_root MUST preserve prior AI observations
+    # AND upsert (not duplicate) automated 'pin2brand-vision-math' entries!
     res2 = asyncio.run(
         run_pin2brand_pipeline(board_url=str(src), output_root=out_root, max_pins=5, force_offline=True)
     )
-    assert any(o.author == "claude-sonnet" for o in res2["manifest"].reference_pins[0].ai_observations)
-    assert any(o.author == "gemini-4-neon" for o in res2["manifest"].board_observations)
+    m_re = res2["manifest"]
+    assert any(o.author == "claude-sonnet" for o in m_re.reference_pins[0].ai_observations)
+    assert any(o.author == "gemini-4-neon" for o in m_re.board_observations)
+    assert sum(1 for o in m_re.board_observations if o.author == "pin2brand-vision-math") == 1
+    assert sum(1 for o in m_re.reference_pins[0].ai_observations if o.author == "pin2brand-vision-math") == 1
+
+    # Verify zero raw #HEX strings in image generation prompts + separated photo vs illustration
+    gp = m_re.generative_ai_prompts
+    for prompt_str in [
+        gp.global_style_prefix,
+        gp.global_style_suffix,
+        gp.use_case_templates.hero_photography,
+        gp.use_case_templates.brand_mascot_illustration,
+        gp.use_case_templates.seamless_background_texture,
+        gp.use_case_templates.ui_icon_sticker,
+    ]:
+        assert "#" not in prompt_str
+    assert "linocut" not in gp.use_case_templates.hero_photography.lower()
+
+    # Verify 60-30-10 UI ratio and Voice & Tone
+    assert "60%" in m_re.color_system.background_primary.recommended_ui_ratio
+    assert len(m_re.frontend_ui_rules.voice_and_tone.forbidden_cliches) >= 2
+
+    # Verify 0-API-Key refine_board_identity
+    from pin2brand.synthesizer import refine_board_identity
+
+    refined, _ = refine_board_identity(
+        board_dir=board_dir,
+        author="chat-agent",
+        archetype="Hand-Carved Desert Folk",
+        display_font="Alfa Slab One",
+    )
+    assert refined.frontend_ui_rules.aesthetic_archetype == "Hand-Carved Desert Folk"
+    assert "Alfa+Slab+One" in refined.typography.google_fonts_import_url
+    assert "Alfa+Slab+One:wght@" not in refined.typography.google_fonts_import_url
 
     agents_md = (board_dir / "AGENTS.md").read_text(encoding="utf-8")
     html = (board_dir / "brand-preview.html").read_text(encoding="utf-8")
@@ -313,6 +347,23 @@ def test_real_assets_and_collaborative_ai_ledger(tmp_path: Path) -> None:
         append_observation_to_board(board_dir, author="", what_i_see="Valid description text")
     with pytest.raises(ValueError, match="at least 5 characters"):
         append_observation_to_board(board_dir, author="agent", what_i_see="ok")
+
+
+def test_outlier_detection_flags_clashing_pin(tmp_path: Path) -> None:
+    """Ensure a neon cyan/magenta outlier pin among warm earth pins is flagged with is_outlier=True."""
+    src = tmp_path / "earth-plus-outlier"
+    src.mkdir()
+    for i in range(1, 5):
+        Image.new("RGB", (240, 240), (160 + i * 4, 58 + i * 2, 40)).save(src / f"earth_{i}.jpg", format="JPEG")
+    # Pin 5: jarring neon cyan outlier
+    Image.new("RGB", (240, 240), (0, 255, 245)).save(src / "neon_outlier.jpg", format="JPEG")
+
+    res = asyncio.run(
+        run_pin2brand_pipeline(board_url=str(src), output_root=tmp_path / "out", max_pins=10, force_offline=True)
+    )
+    outliers = [rp for rp in res["manifest"].reference_pins if rp.is_outlier]
+    assert len(outliers) == 1
+    assert outliers[0].contribution_role == "outlier_accent"
 
 
 def test_google_fonts_url_uses_only_supported_weights() -> None:

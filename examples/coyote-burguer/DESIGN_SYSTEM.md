@@ -85,9 +85,9 @@
 ## 6. Visual References & Image Prompts
 
 - **Contact Sheet:** `contact_sheet.jpg`
-- **Generative Style Prefix:** `Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture`
-- **Generative Style Suffix:** `anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting`
-- **Negative Prompt:** `modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart`
+- **Generative Style Prefix:** `Artisanal Southwest desert folk art direction, deep iron-oxide terracotta red and rich matte ceramic cobalt blue mineral pigments`
+- **Generative Style Suffix:** `anchored in roasted espresso charcoal and muted warm sandstone ochre tones, tactile sandstone grain, natural warm studio lighting`
+- **Negative Prompt:** `modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart, embedded hex text`
 
 ---
 
@@ -99,9 +99,9 @@
 - **Traced SVG Motif Pattern:** `assets/pattern_motifs.svg`
 
 ### Board-Level AI Observations
-- **[pin2brand-vision-math | color-math | 2026-12-03T17:15:33.068964+00:00]**
+- **[pin2brand-vision-math | color-math | 2026-12-03T18:29:57.354509+00:00]**
   - *Observed:* Mathematical scan of 5 pins: tactile_organic surface character (grain=28.49), 70.61% earth tones, warm temperature, and angular silhouette geometry.
-  - *Use:* CIELAB palette anchored on #32292A + #9B3822 + #5785C6; Shape language 'angular' (angularity=0.857) governing UI radii; Real high-pass surface grain overlay: assets/texture_grain.png; Real traced SVG motif wallpaper: assets/pattern_motifs.svg
+  - *Use:* CIELAB palette anchored on #32292A + #9B3822 + #5785C6; Shape language 'angular' (angularity=0.904) governing UI radii; Real high-pass surface grain overlay: assets/texture_grain.png; Real traced SVG motif wallpaper: assets/pattern_motifs.svg
   - *Avoid:* Do NOT use glossy corporate SaaS gradients, neon purple/cyan, or glassmorphism; Do NOT use sterile pure #FFFFFF backgrounds — always use warm sandstone/adobe cream or deep earth charcoal
 - **[gemini-4-neon | art-direction | 2026-12-03T17:17:07.852178+00:00]**
   - *Observed:* El tablero COYOTE BURGUER construye una identidad cohesiva de arte folk artesanal del desierto: siluetas angulosas de coyote y estrella de 8 puntas en rojo terracota, cerámica de barro con trazos azul cobalto y superficies minerales de cantera arenisca.
@@ -111,21 +111,17 @@
 
 ### Per-Pin AI Observations
 - **Pin #1 (two small wooden toy animals sitting on top of a table)**:
-  - `[pin2brand-vision-math]` Pin #1 ('two small wooden toy animals sitting on top of a table'): High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.872, fill=#846548). *(Use: Color anchor: #D1B99F, #C49A6F, #99734E, Reusable traced silhouette assets/motif_01.svg (angularity=0.872))*
+  - `[pin2brand-vision-math]` Pin #1 [symbol_and_silhouette]: High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.879, fill=#846548). *(Use: Role=symbol_and_silhouette, Color anchor: #D1B99F, #C49A6F, #99734E, Reusable traced silhouette assets/motif_01.svg (angularity=0.879))*
   - `[gemini-4-neon]` Figurita artesanal de coyote modelada en barro color arena (#D1B99F) con patrones geométricos pintados a mano en tinta carbón mate (puntos, cheurones, espirales y ojo almendrado). *(Use: Usar cheurones, puntos y líneas geométricas irregulares como divisores o marcos de sección, Mantener acabado mate tipo barro/cerámica sin reflejos plásticos)*
-  - `[pin2brand-vision-math]` Pin #1 ('two small wooden toy animals sitting on top of a table'): High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.879, fill=#846548). *(Use: Color anchor: #D1B99F, #C49A6F, #99734E, Reusable traced silhouette assets/motif_01.svg (angularity=0.879))*
 - **Pin #2 (Wolf under Starlight)**:
-  - `[pin2brand-vision-math]` Pin #2 ('Wolf under Starlight'): Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.923, fill=#BF483C). *(Use: Color anchor: #7F8F97, #C63E30, #B9B4B0, Reusable traced silhouette assets/motif_02.svg (angularity=0.923))*
+  - `[pin2brand-vision-math]` Pin #2 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.933, fill=#BF483C). *(Use: Role=symbol_and_silhouette, Color anchor: #7F8F97, #C63E30, #B9B4B0, Reusable traced silhouette assets/motif_02.svg (angularity=0.933))*
   - `[gemini-4-neon]` Impresión folk de silueta angulosa de coyote rojo terracota (#C63E30) coronado por una estrella de 8 puntas sobre un cielo azul pizarra texturizado con grano de papel. *(Use: Adoptar la estrella de 8 puntas y la silueta angulosa del coyote como isotipo, sellos de lealtad y badges, Combinar rojo terracota saturado sobre fondos azul pizarra o carbón tierra)*
-  - `[pin2brand-vision-math]` Pin #2 ('Wolf under Starlight'): Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.933, fill=#BF483C). *(Use: Color anchor: #7F8F97, #C63E30, #B9B4B0, Reusable traced silhouette assets/motif_02.svg (angularity=0.933))*
 - **Pin #3 (an image of two red dogs in the grass with chinese characters on them and one dog is standing up)**:
-  - `[pin2brand-vision-math]` Pin #3 ('an image of two red dogs in the grass with chinese characters on them and one dog is standing up'): Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.889, fill=#933C26). *(Use: Color anchor: #656656, #9B361F, #7C5541, Reusable traced silhouette assets/motif_03.svg (angularity=0.889))*
+  - `[pin2brand-vision-math]` Pin #3 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.885, fill=#933C26). *(Use: Role=symbol_and_silhouette, Color anchor: #656656, #9B361F, #7C5541, Reusable traced silhouette assets/motif_03.svg (angularity=0.885))*
   - `[gemini-4-neon]` Dos siluetas planas de coyotes folk en terracota quemado (#9B361F) con glifo zigzag vertical sobre fondo gris oliva envejecido y moteado. *(Use: Usar el glifo zigzag y siluetas repetidas en patrón ladrillo (assets/pattern_motifs.svg) para empaques, papel encerado y fondos sutiles, Conservar bordes ligeramente ásperos tipo serigrafía/linograbado)*
-  - `[pin2brand-vision-math]` Pin #3 ('an image of two red dogs in the grass with chinese characters on them and one dog is standing up'): Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.885, fill=#933C26). *(Use: Color anchor: #656656, #9B361F, #7C5541, Reusable traced silhouette assets/motif_03.svg (angularity=0.885))*
 - **Pin #4 (several clay cups with designs on them sitting on a blue table top next to each other)**:
-  - `[pin2brand-vision-math]` Pin #4 ('several clay cups with designs on them sitting on a blue table top next to each other'): Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.742, fill=#6E779C). *(Use: Color anchor: #193450, #2F2729, #4775B7, Reusable traced silhouette assets/motif_04.svg (angularity=0.742))*
+  - `[pin2brand-vision-math]` Pin #4 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.92, fill=#6E779C). *(Use: Role=symbol_and_silhouette, Color anchor: #193450, #2F2729, #4775B7, Reusable traced silhouette assets/motif_04.svg (angularity=0.92))*
   - `[gemini-4-neon]` Vasos y figuras de barro rojo terracota esmaltados con trazos gruesos en azul cobalto (#4775B7) que representan rostros geométricos de coyote y ojos estilizados. *(Use: Usar el contraste terracota + azul cobalto como dupla principal de acentos (CTA primario terracota, badges/estados secundarios azul cobalto), Aplicar trazos gruesos (2px solid) que evoquen pintura a pincel sobre cerámica)*
-  - `[pin2brand-vision-math]` Pin #4 ('several clay cups with designs on them sitting on a blue table top next to each other'): Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.92, fill=#6E779C). *(Use: Color anchor: #193450, #2F2729, #4775B7, Reusable traced silhouette assets/motif_04.svg (angularity=0.92))*
 - **Pin #5 (a close up view of the surface of a piece of paper)**:
-  - `[pin2brand-vision-math]` Pin #5 ('a close up view of the surface of a piece of paper'): High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system. *(Use: Color anchor: #A3988C, #827060, #C7C4BF, High-grain surface texture reference (Laplacian=60.81))*
+  - `[pin2brand-vision-math]` Pin #5 [surface_texture]: High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system. *(Use: Role=surface_texture, Color anchor: #A3988C, #827060, #C7C4BF, High-grain surface texture reference (Laplacian=60.81))*
   - `[gemini-4-neon]` Textura mineral macro de piedra arenisca/cantera rugosa en tonos arena cálida (#A3988C, #C7C4BF) con micro-relieve natural y sombras orgánicas. *(Use: Aplicar assets/texture_surface.jpg como superficie de secciones destacadas y assets/texture_grain.png como velo táctil de grano sobre la interfaz)*

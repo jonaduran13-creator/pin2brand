@@ -154,6 +154,47 @@ def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     return (int(cleaned[0:2], 16), int(cleaned[2:4], 16), int(cleaned[4:6], 16))
 
 
+def hex_to_pigment_description(hex_color: str) -> str:
+    """Translate a raw HEX code into natural pigment/material language for image generators (Midjourney/Flux/Imagen)."""
+    rgb = hex_to_rgb(hex_color)
+    h, l_hsl, s = colorsys.rgb_to_hls(rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0)
+    hue = h * 360.0
+    lum = relative_luminance(rgb)
+
+    if s < 0.12:
+        if lum < 0.08:
+            return "roasted espresso charcoal"
+        if lum < 0.28:
+            return "weathered slate charcoal"
+        if lum < 0.58:
+            return "aged ash stone gray"
+        if lum < 0.82:
+            return "warm raw limestone beige"
+        return "unbleached cotton cream"
+
+    prefix = "deep " if lum < 0.16 else ("pale " if lum > 0.65 else ("muted " if s < 0.35 else "rich "))
+
+    if hue < 16 or hue >= 340:
+        base = "iron-oxide terracotta red" if s < 0.72 else "crimson vermilion pigment"
+    elif hue < 36:
+        base = "burnt sienna clay" if lum < 0.4 else "warm sandstone ochre"
+    elif hue < 56:
+        base = "raw desert ochre" if s < 0.65 else "mustard saffron gold"
+    elif hue < 85:
+        base = "dry olive moss"
+    elif hue < 160:
+        base = "sage mineral green" if s < 0.45 else "deep botanical emerald"
+    elif hue < 200:
+        base = "verdigris patinated teal"
+    elif hue < 245:
+        base = "slate indigo blue" if s < 0.42 else "matte ceramic cobalt blue"
+    elif hue < 285:
+        base = "dusty plum violet"
+    else:
+        base = "muted desert rose"
+    return f"{prefix}{base}".strip()
+
+
 def relative_luminance(rgb: tuple[int, int, int]) -> float:
     """Compute WCAG 2.1 relative luminance in [0, 1]."""
     channels = []
@@ -600,6 +641,28 @@ def analyze_board_visuals(
     raw_clusters = [_classify_color(rgb, pct) for rgb, pct in global_ranked]
     global_clusters = _deduplicate_clusters(raw_clusters, min_delta_e=7.0)
     global_clusters.sort(key=lambda c: c.percentage, reverse=True)
+
+    # Board coherence & outlier detection (CIEDE2000 nearest-neighbor distance to all OTHER pins' palettes)
+    if len(pin_summaries) >= 4:
+        for idx_i, ps in enumerate(pin_summaries):
+            if not ps.dominant_hex_colors:
+                continue
+            lead_rgb = hex_to_rgb(ps.dominant_hex_colors[0])
+            other_rgbs = [
+                hex_to_rgb(hx)
+                for idx_j, other in enumerate(pin_summaries)
+                if idx_j != idx_i
+                for hx in other.dominant_hex_colors
+            ]
+            if other_rgbs:
+                min_de = min(delta_e_ciede2000(lead_rgb, o_rgb) for o_rgb in other_rgbs)
+                ps.board_delta_e = round(min_de, 2)
+                if min_de >= 32.0:
+                    ps.is_outlier = True
+                    ps.outlier_reason = (
+                        f"Lead color {ps.dominant_hex_colors[0]} has no chromatic match among other board pins "
+                        f"(nearest CIEDE2000 ΔE00={ps.board_delta_e}); use only as a disruptive accent or exclude."
+                    )
 
     generate_contact_sheet(
         board_title=board_title,

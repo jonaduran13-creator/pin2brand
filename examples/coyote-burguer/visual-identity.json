@@ -1,7 +1,7 @@
 {
   "project_name": "COYOTE BURGUER",
   "board_url": "https://mx.pinterest.com/jonathanduransandoval/coyote-burguer/",
-  "generated_at": "2026-12-03T18:00:04.570888+00:00",
+  "generated_at": "2026-12-03T18:29:57.354509+00:00",
   "brand_essence_summary": "Visual identity compiled from 5 references in 'COYOTE BURGUER'. Defined by artisanal desert folk & handcrafted street-food identity, tactile_organic surfaces (grain 28.49), and a warm CIELAB palette (70.61% earth tones).",
   "mood_keywords": [
     "wolf",
@@ -19,6 +19,7 @@
       "name": "Primary Canvas",
       "role": "Main page background and negative space",
       "usage_percentage": 5.03,
+      "recommended_ui_ratio": "60% primary canvas & negative space",
       "contrast_text_hex": "#F6F2EA"
     },
     "background_secondary": {
@@ -26,6 +27,7 @@
       "name": "Contrast Band Canvas",
       "role": "High-contrast dark/inverted bands, footers, and feature callouts",
       "usage_percentage": 16.8,
+      "recommended_ui_ratio": "15% inverted contrast bands & footers",
       "contrast_text_hex": "#141210"
     },
     "surface_card": {
@@ -33,6 +35,7 @@
       "name": "Elevated Surface",
       "role": "Cards, menu tiles, and interactive containers",
       "usage_percentage": 15.0,
+      "recommended_ui_ratio": "15% elevated cards & containers",
       "contrast_text_hex": "#F6F2EA"
     },
     "text_primary": {
@@ -40,6 +43,7 @@
       "name": "Primary Ink",
       "role": "Headings, body copy, and crisp borders",
       "usage_percentage": 12.0,
+      "recommended_ui_ratio": "Typography & crisp structural ink",
       "contrast_text_hex": "#32292A"
     },
     "text_secondary": {
@@ -47,6 +51,7 @@
       "name": "Secondary Ink",
       "role": "Captions, metadata, and subdued labels",
       "usage_percentage": 6.0,
+      "recommended_ui_ratio": "Metadata, captions & secondary labels",
       "contrast_text_hex": "#32292A"
     },
     "accent_primary": {
@@ -54,6 +59,7 @@
       "name": "Hero Accent",
       "role": "Primary CTAs, key brand marks, and focal highlights",
       "usage_percentage": 4.15,
+      "recommended_ui_ratio": "7% primary CTAs & focal highlights",
       "contrast_text_hex": "#FAF8F5"
     },
     "accent_secondary": {
@@ -61,6 +67,7 @@
       "name": "Supporting Accent",
       "role": "Badges, secondary tags, stickers, and hover states",
       "usage_percentage": 4.34,
+      "recommended_ui_ratio": "3% badges, pills & secondary tags",
       "contrast_text_hex": "#141210"
     },
     "semantic_warning": {
@@ -68,6 +75,7 @@
       "name": "Warm Amber Alert",
       "role": "Warnings and limited-time callouts",
       "usage_percentage": 1.0,
+      "recommended_ui_ratio": "<1% alert & urgency states",
       "contrast_text_hex": "#141210"
     },
     "semantic_success": {
@@ -75,6 +83,7 @@
       "name": "Verified Green",
       "role": "Confirmations and active status tags",
       "usage_percentage": 1.0,
+      "recommended_ui_ratio": "<1% confirmation states",
       "contrast_text_hex": "#FAF8F5"
     },
     "color_harmony_notes": "Mathematically derived via CIELAB K-Means across 5 pins. Overall temperature is warm with dark_moody polarity, earth-tone share 70.61%, and texture grain score 28.49.",
@@ -141,6 +150,38 @@
     "border_style": "2px solid #9B3822",
     "shadow_style": "4px 4px 0px #14110F",
     "layout_grid_style": "Asymmetric editorial bento grid with bold bordered containers and tactile surface contrast.",
+    "spacing_rhythm": {
+      "density": "balanced",
+      "base_unit_px": 8,
+      "type_scale_ratio": 1.33,
+      "section_padding": "64px 24px",
+      "container_max_width": "1220px"
+    },
+    "voice_and_tone": {
+      "brand_voice": "Earthy, bold, unpretentious craft — speaks with the warmth of handmade clay, open fire, and desert folklore.",
+      "copywriting_principles": [
+        "Use concrete sensory words (fired clay, mesquite, hand-stamped, iron, mineral) over abstract buzzwords.",
+        "Keep headlines punchy (2-5 words) like stamped woodblock signs.",
+        "Pair prices and batch numbers with monospace stamps."
+      ],
+      "allowed_vocabulary": [
+        "handcrafted",
+        "kiln-fired",
+        "mineral",
+        "earth",
+        "small-batch",
+        "stamped",
+        "charred",
+        "open-fire"
+      ],
+      "forbidden_cliches": [
+        "elevate your experience",
+        "next-gen",
+        "seamless synergy",
+        "world-class",
+        "artisanal perfection"
+      ]
+    },
     "texture_and_effects": [
       "Raw mineral sandstone & unglazed clay texture (grain score 28.49)",
       "Hand-painted terracotta (#9B3822) and cobalt (#5785C6) block-print motifs",
@@ -160,15 +201,15 @@
     ]
   },
   "generative_ai_prompts": {
-    "global_style_prefix": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture",
-    "global_style_suffix": "anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting",
-    "negative_prompt": "modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart",
+    "global_style_prefix": "Artisanal Southwest desert folk art direction, deep iron-oxide terracotta red and rich matte ceramic cobalt blue mineral pigments",
+    "global_style_suffix": "anchored in roasted espresso charcoal and muted warm sandstone ochre tones, tactile sandstone grain, natural warm studio lighting",
+    "negative_prompt": "modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart, embedded hex text",
     "midjourney_parameters": "--v 6.1 --stylize 250 --ar 4:5",
     "use_case_templates": {
-      "hero_photography": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, signature hero shot on raw sandstone & handcrafted ceramic tableware, warm directional lighting, anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting",
-      "brand_mascot_illustration": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, folk-art mascot illustration, bold block-print terracotta and cobalt linework, distressed ink stamp feel, anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting",
-      "seamless_background_texture": "Seamless tileable surface texture, raw adobe sandstone and unglazed terracotta clay grain in #32292A and #9B3822, macro top-down",
-      "ui_icon_sticker": "Hand-stamped woodblock badge icon, thick #F6F2EA ink outline, #9B3822 terracotta and #5785C6 cobalt spot colors, isolated"
+      "hero_photography": "Editorial food and craft product photography, warm directional natural sunlight, deep iron-oxide terracotta red clay tableware on muted warm sandstone ochre sandstone surface with rich matte ceramic cobalt blue ceramic glaze accents, shallow depth of field, 50mm lens, organic film grain",
+      "brand_mascot_illustration": "Hand-carved folk-art linocut and block-print illustration, bold deep iron-oxide terracotta red and rich matte ceramic cobalt blue flat spot pigments on muted warm sandstone ochre uncoated paper, distressed woodblock ink stamp edges, flat 2D graphic composition",
+      "seamless_background_texture": "Seamless tileable surface texture, tactile roasted espresso charcoal and muted warm sandstone ochre mineral grain with subtle deep iron-oxide terracotta red pigment flecks, macro top-down lighting",
+      "ui_icon_sticker": "Hand-stamped woodblock badge icon, thick pale raw desert ochre ink outline, deep iron-oxide terracotta red and rich matte ceramic cobalt blue spot pigments, isolated on roasted espresso charcoal paper"
     }
   },
   "reference_pins": [
@@ -187,16 +228,20 @@
         "tactile-surface-grain",
         "sandstone-ochre"
       ],
-      "why_it_matters": "Pin #1: High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system.",
+      "why_it_matters": "Pin #1 (symbol_and_silhouette): High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
       "ai_observations": [
         {
           "author": "pin2brand-vision-math",
           "role": "color-math",
-          "timestamp": "2026-12-03T17:15:33.068964+00:00",
-          "what_i_see": "Pin #1 ('two small wooden toy animals sitting on top of a table'): High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.872, fill=#846548).",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #1 [symbol_and_silhouette]: High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.879, fill=#846548).",
           "usable_elements": [
+            "Role=symbol_and_silhouette",
             "Color anchor: #D1B99F, #C49A6F, #99734E",
-            "Reusable traced silhouette assets/motif_01.svg (angularity=0.872)"
+            "Reusable traced silhouette assets/motif_01.svg (angularity=0.879)"
           ],
           "avoid": []
         },
@@ -212,17 +257,6 @@
           "avoid": [
             "Evitar ilustraciones vectoriales hiper-suavizadas o mascots 3D brillantes"
           ]
-        },
-        {
-          "author": "pin2brand-vision-math",
-          "role": "color-math",
-          "timestamp": "2026-12-03T18:00:04.570888+00:00",
-          "what_i_see": "Pin #1 ('two small wooden toy animals sitting on top of a table'): High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.879, fill=#846548).",
-          "usable_elements": [
-            "Color anchor: #D1B99F, #C49A6F, #99734E",
-            "Reusable traced silhouette assets/motif_01.svg (angularity=0.879)"
-          ],
-          "avoid": []
         }
       ]
     },
@@ -242,16 +276,20 @@
         "bold-flat-illustration",
         "terracotta-red"
       ],
-      "why_it_matters": "Pin #2: Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system.",
+      "why_it_matters": "Pin #2 (symbol_and_silhouette): Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
       "ai_observations": [
         {
           "author": "pin2brand-vision-math",
           "role": "color-math",
-          "timestamp": "2026-12-03T17:15:33.068964+00:00",
-          "what_i_see": "Pin #2 ('Wolf under Starlight'): Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.923, fill=#BF483C).",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #2 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.933, fill=#BF483C).",
           "usable_elements": [
+            "Role=symbol_and_silhouette",
             "Color anchor: #7F8F97, #C63E30, #B9B4B0",
-            "Reusable traced silhouette assets/motif_02.svg (angularity=0.923)"
+            "Reusable traced silhouette assets/motif_02.svg (angularity=0.933)"
           ],
           "avoid": []
         },
@@ -267,17 +305,6 @@
           "avoid": [
             "No usar degradados neón ni estrellas redondeadas tipo sticker infantil"
           ]
-        },
-        {
-          "author": "pin2brand-vision-math",
-          "role": "color-math",
-          "timestamp": "2026-12-03T18:00:04.570888+00:00",
-          "what_i_see": "Pin #2 ('Wolf under Starlight'): Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.933, fill=#BF483C).",
-          "usable_elements": [
-            "Color anchor: #7F8F97, #C63E30, #B9B4B0",
-            "Reusable traced silhouette assets/motif_02.svg (angularity=0.933)"
-          ],
-          "avoid": []
         }
       ]
     },
@@ -296,16 +323,20 @@
         "bold-flat-illustration",
         "terracotta-red"
       ],
-      "why_it_matters": "Pin #3: Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system.",
+      "why_it_matters": "Pin #3 (symbol_and_silhouette): Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
       "ai_observations": [
         {
           "author": "pin2brand-vision-math",
           "role": "color-math",
-          "timestamp": "2026-12-03T17:15:33.068964+00:00",
-          "what_i_see": "Pin #3 ('an image of two red dogs in the grass with chinese characters on them and one dog is standing up'): Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.889, fill=#933C26).",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #3 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.885, fill=#933C26).",
           "usable_elements": [
+            "Role=symbol_and_silhouette",
             "Color anchor: #656656, #9B361F, #7C5541",
-            "Reusable traced silhouette assets/motif_03.svg (angularity=0.889)"
+            "Reusable traced silhouette assets/motif_03.svg (angularity=0.885)"
           ],
           "avoid": []
         },
@@ -317,17 +348,6 @@
           "usable_elements": [
             "Usar el glifo zigzag y siluetas repetidas en patrón ladrillo (assets/pattern_motifs.svg) para empaques, papel encerado y fondos sutiles",
             "Conservar bordes ligeramente ásperos tipo serigrafía/linograbado"
-          ],
-          "avoid": []
-        },
-        {
-          "author": "pin2brand-vision-math",
-          "role": "color-math",
-          "timestamp": "2026-12-03T18:00:04.570888+00:00",
-          "what_i_see": "Pin #3 ('an image of two red dogs in the grass with chinese characters on them and one dog is standing up'): Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.885, fill=#933C26).",
-          "usable_elements": [
-            "Color anchor: #656656, #9B361F, #7C5541",
-            "Reusable traced silhouette assets/motif_03.svg (angularity=0.885)"
           ],
           "avoid": []
         }
@@ -347,16 +367,20 @@
         "handcrafted-ceramics",
         "tactile-surface-grain"
       ],
-      "why_it_matters": "Pin #4: Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system.",
+      "why_it_matters": "Pin #4 (symbol_and_silhouette): Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
       "ai_observations": [
         {
           "author": "pin2brand-vision-math",
           "role": "color-math",
-          "timestamp": "2026-12-03T17:15:33.068964+00:00",
-          "what_i_see": "Pin #4 ('several clay cups with designs on them sitting on a blue table top next to each other'): Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.742, fill=#6E779C).",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #4 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.92, fill=#6E779C).",
           "usable_elements": [
+            "Role=symbol_and_silhouette",
             "Color anchor: #193450, #2F2729, #4775B7",
-            "Reusable traced silhouette assets/motif_04.svg (angularity=0.742)"
+            "Reusable traced silhouette assets/motif_04.svg (angularity=0.92)"
           ],
           "avoid": []
         },
@@ -368,17 +392,6 @@
           "usable_elements": [
             "Usar el contraste terracota + azul cobalto como dupla principal de acentos (CTA primario terracota, badges/estados secundarios azul cobalto)",
             "Aplicar trazos gruesos (2px solid) que evoquen pintura a pincel sobre cerámica"
-          ],
-          "avoid": []
-        },
-        {
-          "author": "pin2brand-vision-math",
-          "role": "color-math",
-          "timestamp": "2026-12-03T18:00:04.570888+00:00",
-          "what_i_see": "Pin #4 ('several clay cups with designs on them sitting on a blue table top next to each other'): Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.92, fill=#6E779C).",
-          "usable_elements": [
-            "Color anchor: #193450, #2F2729, #4775B7",
-            "Reusable traced silhouette assets/motif_04.svg (angularity=0.92)"
           ],
           "avoid": []
         }
@@ -398,14 +411,18 @@
         "raw-mineral-stone-texture",
         "sandstone-ochre"
       ],
-      "why_it_matters": "Pin #5: High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system.",
+      "why_it_matters": "Pin #5 (surface_texture): High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system.",
+      "contribution_role": "surface_texture",
+      "is_outlier": false,
+      "outlier_reason": "",
       "ai_observations": [
         {
           "author": "pin2brand-vision-math",
           "role": "color-math",
-          "timestamp": "2026-12-03T17:15:33.068964+00:00",
-          "what_i_see": "Pin #5 ('a close up view of the surface of a piece of paper'): High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system.",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #5 [surface_texture]: High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system.",
           "usable_elements": [
+            "Role=surface_texture",
             "Color anchor: #A3988C, #827060, #C7C4BF",
             "High-grain surface texture reference (Laplacian=60.81)"
           ],
@@ -499,11 +516,11 @@
     {
       "author": "pin2brand-vision-math",
       "role": "color-math",
-      "timestamp": "2026-12-03T17:15:33.068964+00:00",
+      "timestamp": "2026-12-03T18:29:57.354509+00:00",
       "what_i_see": "Mathematical scan of 5 pins: tactile_organic surface character (grain=28.49), 70.61% earth tones, warm temperature, and angular silhouette geometry.",
       "usable_elements": [
         "CIELAB palette anchored on #32292A + #9B3822 + #5785C6",
-        "Shape language 'angular' (angularity=0.857) governing UI radii",
+        "Shape language 'angular' (angularity=0.904) governing UI radii",
         "Real high-pass surface grain overlay: assets/texture_grain.png",
         "Real traced SVG motif wallpaper: assets/pattern_motifs.svg"
       ],

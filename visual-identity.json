@@ -1,0 +1,546 @@
+{
+  "project_name": "COYOTE BURGUER",
+  "board_url": "https://mx.pinterest.com/jonathanduransandoval/coyote-burguer/",
+  "generated_at": "2026-12-03T18:29:57.354509+00:00",
+  "brand_essence_summary": "Visual identity compiled from 5 references in 'COYOTE BURGUER'. Defined by artisanal desert folk & handcrafted street-food identity, tactile_organic surfaces (grain 28.49), and a warm CIELAB palette (70.61% earth tones).",
+  "mood_keywords": [
+    "wolf",
+    "starlight",
+    "graphicdesign",
+    "coyote",
+    "terracotta-earth",
+    "desert-craft",
+    "cobalt-slate-contrast",
+    "tactile-mineral-grain"
+  ],
+  "color_system": {
+    "background_primary": {
+      "hex": "#32292A",
+      "name": "Primary Canvas",
+      "role": "Main page background and negative space",
+      "usage_percentage": 5.03,
+      "recommended_ui_ratio": "60% primary canvas & negative space",
+      "contrast_text_hex": "#F6F2EA"
+    },
+    "background_secondary": {
+      "hex": "#C3B4A5",
+      "name": "Contrast Band Canvas",
+      "role": "High-contrast dark/inverted bands, footers, and feature callouts",
+      "usage_percentage": 16.8,
+      "recommended_ui_ratio": "15% inverted contrast bands & footers",
+      "contrast_text_hex": "#141210"
+    },
+    "surface_card": {
+      "hex": "#262320",
+      "name": "Elevated Surface",
+      "role": "Cards, menu tiles, and interactive containers",
+      "usage_percentage": 15.0,
+      "recommended_ui_ratio": "15% elevated cards & containers",
+      "contrast_text_hex": "#F6F2EA"
+    },
+    "text_primary": {
+      "hex": "#F6F2EA",
+      "name": "Primary Ink",
+      "role": "Headings, body copy, and crisp borders",
+      "usage_percentage": 12.0,
+      "recommended_ui_ratio": "Typography & crisp structural ink",
+      "contrast_text_hex": "#32292A"
+    },
+    "text_secondary": {
+      "hex": "#C3B4A5",
+      "name": "Secondary Ink",
+      "role": "Captions, metadata, and subdued labels",
+      "usage_percentage": 6.0,
+      "recommended_ui_ratio": "Metadata, captions & secondary labels",
+      "contrast_text_hex": "#32292A"
+    },
+    "accent_primary": {
+      "hex": "#9B3822",
+      "name": "Hero Accent",
+      "role": "Primary CTAs, key brand marks, and focal highlights",
+      "usage_percentage": 4.15,
+      "recommended_ui_ratio": "7% primary CTAs & focal highlights",
+      "contrast_text_hex": "#FAF8F5"
+    },
+    "accent_secondary": {
+      "hex": "#5785C6",
+      "name": "Supporting Accent",
+      "role": "Badges, secondary tags, stickers, and hover states",
+      "usage_percentage": 4.34,
+      "recommended_ui_ratio": "3% badges, pills & secondary tags",
+      "contrast_text_hex": "#141210"
+    },
+    "semantic_warning": {
+      "hex": "#D97706",
+      "name": "Warm Amber Alert",
+      "role": "Warnings and limited-time callouts",
+      "usage_percentage": 1.0,
+      "recommended_ui_ratio": "<1% alert & urgency states",
+      "contrast_text_hex": "#141210"
+    },
+    "semantic_success": {
+      "hex": "#15803D",
+      "name": "Verified Green",
+      "role": "Confirmations and active status tags",
+      "usage_percentage": 1.0,
+      "recommended_ui_ratio": "<1% confirmation states",
+      "contrast_text_hex": "#FAF8F5"
+    },
+    "color_harmony_notes": "Mathematically derived via CIELAB K-Means across 5 pins. Overall temperature is warm with dark_moody polarity, earth-tone share 70.61%, and texture grain score 28.49.",
+    "forbidden_colors": [
+      "Generic SaaS indigo/violet (#6366F1, #8B5CF6)",
+      "Unrelated neon cyan (#00FFFF) unless explicitly in accent tokens"
+    ]
+  },
+  "typography": {
+    "display_heading": {
+      "family_recommended": "Fraunces",
+      "google_fonts_fallbacks": [
+        "Alfa Slab One",
+        "Bricolage Grotesque",
+        "Syne"
+      ],
+      "weight": "800",
+      "letter_spacing": "-0.02em",
+      "text_transform": "uppercase",
+      "styling_notes": "Carved organic display serif with warm earthen authority and hand-printed character."
+    },
+    "section_heading": {
+      "family_recommended": "Bebas Neue",
+      "google_fonts_fallbacks": [
+        "Oswald",
+        "Space Grotesk"
+      ],
+      "weight": "400",
+      "letter_spacing": "0.05em",
+      "text_transform": "uppercase",
+      "styling_notes": "Stamped woodblock-style condensed headers for sections, menu categories, and callouts."
+    },
+    "body_copy": {
+      "family_recommended": "Plus Jakarta Sans",
+      "google_fonts_fallbacks": [
+        "DM Sans",
+        "Work Sans"
+      ],
+      "weight": "500",
+      "letter_spacing": "0em",
+      "text_transform": "none",
+      "styling_notes": "Warm humanoid geometric sans that remains crisp over stone, clay, and cream surfaces."
+    },
+    "monospace_accent": {
+      "family_recommended": "Space Mono",
+      "google_fonts_fallbacks": [
+        "IBM Plex Mono"
+      ],
+      "weight": "700",
+      "letter_spacing": "0.05em",
+      "text_transform": "uppercase",
+      "styling_notes": "Craft batch stamps, coordinates, prices, and desert outpost tags."
+    },
+    "google_fonts_import_url": "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+  },
+  "frontend_ui_rules": {
+    "aesthetic_archetype": "Artisanal Desert Folk & Handcrafted Street-Food Identity",
+    "border_radius_tokens": {
+      "sm": "0px",
+      "md": "2px",
+      "lg": "6px",
+      "pill": "9999px"
+    },
+    "border_style": "2px solid #9B3822",
+    "shadow_style": "4px 4px 0px #14110F",
+    "layout_grid_style": "Asymmetric editorial bento grid with bold bordered containers and tactile surface contrast.",
+    "spacing_rhythm": {
+      "density": "balanced",
+      "base_unit_px": 8,
+      "type_scale_ratio": 1.33,
+      "section_padding": "64px 24px",
+      "container_max_width": "1220px"
+    },
+    "voice_and_tone": {
+      "brand_voice": "Earthy, bold, unpretentious craft — speaks with the warmth of handmade clay, open fire, and desert folklore.",
+      "copywriting_principles": [
+        "Use concrete sensory words (fired clay, mesquite, hand-stamped, iron, mineral) over abstract buzzwords.",
+        "Keep headlines punchy (2-5 words) like stamped woodblock signs.",
+        "Pair prices and batch numbers with monospace stamps."
+      ],
+      "allowed_vocabulary": [
+        "handcrafted",
+        "kiln-fired",
+        "mineral",
+        "earth",
+        "small-batch",
+        "stamped",
+        "charred",
+        "open-fire"
+      ],
+      "forbidden_cliches": [
+        "elevate your experience",
+        "next-gen",
+        "seamless synergy",
+        "world-class",
+        "artisanal perfection"
+      ]
+    },
+    "texture_and_effects": [
+      "Raw mineral sandstone & unglazed clay texture (grain score 28.49)",
+      "Hand-painted terracotta (#9B3822) and cobalt (#5785C6) block-print motifs",
+      "Linocut / screenprint edge irregularity and stamped badges"
+    ],
+    "component_guidelines": {
+      "buttons": "Solid #9B3822 fill with #FAF8F5 bold uppercase label, 2px solid #9B3822, 4px 4px 0px #14110F; shift -2px/-2px on hover.",
+      "cards": "Use #262320 surface with 2px solid #9B3822, radius 2px, and 4px 4px 0px #14110F.",
+      "navigation": "Sticky top bar on #32292A with bottom 2px solid #9B3822, high-contrast brand mark on left and single bold CTA on right.",
+      "hero_section": "Split or full-bleed showcase pairing display font (Fraunces) with high-res reference imagery and stamp badge.",
+      "badges": "Pill (9999px) or sharp stamp tags in #5785C6 with #141210 monospace text (Space Mono)."
+    },
+    "anti_patterns": [
+      "Do NOT use glossy corporate SaaS gradients, neon purple/cyan, or glassmorphism",
+      "Do NOT use sterile pure #FFFFFF backgrounds — always use warm sandstone/adobe cream or deep earth charcoal",
+      "Do NOT use generic stock-photo icons; use bold folk-art silhouettes and stamp borders"
+    ]
+  },
+  "generative_ai_prompts": {
+    "global_style_prefix": "Artisanal Southwest desert folk art direction, deep iron-oxide terracotta red and rich matte ceramic cobalt blue mineral pigments",
+    "global_style_suffix": "anchored in roasted espresso charcoal and muted warm sandstone ochre tones, tactile sandstone grain, natural warm studio lighting",
+    "negative_prompt": "modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart, embedded hex text",
+    "midjourney_parameters": "--v 6.1 --stylize 250 --ar 4:5",
+    "use_case_templates": {
+      "hero_photography": "Editorial food and craft product photography, warm directional natural sunlight, deep iron-oxide terracotta red clay tableware on muted warm sandstone ochre sandstone surface with rich matte ceramic cobalt blue ceramic glaze accents, shallow depth of field, 50mm lens, organic film grain",
+      "brand_mascot_illustration": "Hand-carved folk-art linocut and block-print illustration, bold deep iron-oxide terracotta red and rich matte ceramic cobalt blue flat spot pigments on muted warm sandstone ochre uncoated paper, distressed woodblock ink stamp edges, flat 2D graphic composition",
+      "seamless_background_texture": "Seamless tileable surface texture, tactile roasted espresso charcoal and muted warm sandstone ochre mineral grain with subtle deep iron-oxide terracotta red pigment flecks, macro top-down lighting",
+      "ui_icon_sticker": "Hand-stamped woodblock badge icon, thick pale raw desert ochre ink outline, deep iron-oxide terracotta red and rich matte ceramic cobalt blue spot pigments, isolated on roasted espresso charcoal paper"
+    }
+  },
+  "reference_pins": [
+    {
+      "id": "e1_AfqPShwYKW8mSRF7-GnI9udxwza2iD0vfHO4bquNHDYPOw3q7rdR",
+      "title": "two small wooden toy animals sitting on top of a table",
+      "source_url": "https://www.pinterest.com/pin/e1_AfqPShwYKW8mSRF7-GnI9udxwza2iD0vfHO4bquNHDYPOw3q7rdR/",
+      "local_path": "references/pin_01.jpg",
+      "dominant_hex_colors": [
+        "#D1B99F",
+        "#C49A6F",
+        "#99734E"
+      ],
+      "visual_tags": [
+        "folk-coyote-motif",
+        "tactile-surface-grain",
+        "sandstone-ochre"
+      ],
+      "why_it_matters": "Pin #1 (symbol_and_silhouette): High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
+      "ai_observations": [
+        {
+          "author": "pin2brand-vision-math",
+          "role": "color-math",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #1 [symbol_and_silhouette]: High tactile grain (score 27.15); anchors #D1B99F, #C49A6F, #99734E in the visual system. Extracted SVG silhouette (assets/motif_01.svg, angularity=0.879, fill=#846548).",
+          "usable_elements": [
+            "Role=symbol_and_silhouette",
+            "Color anchor: #D1B99F, #C49A6F, #99734E",
+            "Reusable traced silhouette assets/motif_01.svg (angularity=0.879)"
+          ],
+          "avoid": []
+        },
+        {
+          "author": "gemini-4-neon",
+          "role": "art-direction",
+          "timestamp": "2026-12-03T17:17:03.147127+00:00",
+          "what_i_see": "Figurita artesanal de coyote modelada en barro color arena (#D1B99F) con patrones geométricos pintados a mano en tinta carbón mate (puntos, cheurones, espirales y ojo almendrado).",
+          "usable_elements": [
+            "Usar cheurones, puntos y líneas geométricas irregulares como divisores o marcos de sección",
+            "Mantener acabado mate tipo barro/cerámica sin reflejos plásticos"
+          ],
+          "avoid": [
+            "Evitar ilustraciones vectoriales hiper-suavizadas o mascots 3D brillantes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1_AfqPShyj7bNRtfe1Br_LpbQCDlLSJWXa9hkqwI-onpw6S9Feg8jd",
+      "title": "Wolf under Starlight",
+      "source_url": "https://www.pinterest.com/pin/e1_AfqPShyj7bNRtfe1Br_LpbQCDlLSJWXa9hkqwI-onpw6S9Feg8jd/",
+      "local_path": "references/pin_02.jpg",
+      "dominant_hex_colors": [
+        "#7F8F97",
+        "#C63E30",
+        "#B9B4B0"
+      ],
+      "visual_tags": [
+        "folk-coyote-motif",
+        "desert-starlight-symbolism",
+        "bold-flat-illustration",
+        "terracotta-red"
+      ],
+      "why_it_matters": "Pin #2 (symbol_and_silhouette): Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
+      "ai_observations": [
+        {
+          "author": "pin2brand-vision-math",
+          "role": "color-math",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #2 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #7F8F97, #C63E30, #B9B4B0 in the visual system. Extracted SVG silhouette (assets/motif_02.svg, angularity=0.933, fill=#BF483C).",
+          "usable_elements": [
+            "Role=symbol_and_silhouette",
+            "Color anchor: #7F8F97, #C63E30, #B9B4B0",
+            "Reusable traced silhouette assets/motif_02.svg (angularity=0.933)"
+          ],
+          "avoid": []
+        },
+        {
+          "author": "gemini-4-neon",
+          "role": "art-direction",
+          "timestamp": "2026-12-03T17:17:04.073768+00:00",
+          "what_i_see": "Impresión folk de silueta angulosa de coyote rojo terracota (#C63E30) coronado por una estrella de 8 puntas sobre un cielo azul pizarra texturizado con grano de papel.",
+          "usable_elements": [
+            "Adoptar la estrella de 8 puntas y la silueta angulosa del coyote como isotipo, sellos de lealtad y badges",
+            "Combinar rojo terracota saturado sobre fondos azul pizarra o carbón tierra"
+          ],
+          "avoid": [
+            "No usar degradados neón ni estrellas redondeadas tipo sticker infantil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1_AfqPShwC8C6f47LiTDWfPjpU_ryr-wPFbUTDg6TtoTqeIuCXddVm",
+      "title": "an image of two red dogs in the grass with chinese characters on them and one dog is standing up",
+      "source_url": "https://www.pinterest.com/pin/e1_AfqPShwC8C6f47LiTDWfPjpU_ryr-wPFbUTDg6TtoTqeIuCXddVm/",
+      "local_path": "references/pin_03.jpg",
+      "dominant_hex_colors": [
+        "#656656",
+        "#9B361F",
+        "#7C5541"
+      ],
+      "visual_tags": [
+        "folk-coyote-motif",
+        "bold-flat-illustration",
+        "terracotta-red"
+      ],
+      "why_it_matters": "Pin #3 (symbol_and_silhouette): Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
+      "ai_observations": [
+        {
+          "author": "pin2brand-vision-math",
+          "role": "color-math",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #3 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #656656, #9B361F, #7C5541 in the visual system. Extracted SVG silhouette (assets/motif_03.svg, angularity=0.885, fill=#933C26).",
+          "usable_elements": [
+            "Role=symbol_and_silhouette",
+            "Color anchor: #656656, #9B361F, #7C5541",
+            "Reusable traced silhouette assets/motif_03.svg (angularity=0.885)"
+          ],
+          "avoid": []
+        },
+        {
+          "author": "gemini-4-neon",
+          "role": "texture-craft",
+          "timestamp": "2026-12-03T17:17:04.982395+00:00",
+          "what_i_see": "Dos siluetas planas de coyotes folk en terracota quemado (#9B361F) con glifo zigzag vertical sobre fondo gris oliva envejecido y moteado.",
+          "usable_elements": [
+            "Usar el glifo zigzag y siluetas repetidas en patrón ladrillo (assets/pattern_motifs.svg) para empaques, papel encerado y fondos sutiles",
+            "Conservar bordes ligeramente ásperos tipo serigrafía/linograbado"
+          ],
+          "avoid": []
+        }
+      ]
+    },
+    {
+      "id": "e1_AfqPShzr0lOYt6xSQKFLcU80nZrLJXgwDMJQRLra2FN79gCBFaTX",
+      "title": "several clay cups with designs on them sitting on a blue table top next to each other",
+      "source_url": "https://www.pinterest.com/pin/e1_AfqPShzr0lOYt6xSQKFLcU80nZrLJXgwDMJQRLra2FN79gCBFaTX/",
+      "local_path": "references/pin_04.jpg",
+      "dominant_hex_colors": [
+        "#193450",
+        "#2F2729",
+        "#4775B7"
+      ],
+      "visual_tags": [
+        "handcrafted-ceramics",
+        "tactile-surface-grain"
+      ],
+      "why_it_matters": "Pin #4 (symbol_and_silhouette): Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system.",
+      "contribution_role": "symbol_and_silhouette",
+      "is_outlier": false,
+      "outlier_reason": "",
+      "ai_observations": [
+        {
+          "author": "pin2brand-vision-math",
+          "role": "color-math",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #4 [symbol_and_silhouette]: Graphic form & silhouette reference; anchors #193450, #2F2729, #4775B7 in the visual system. Extracted SVG silhouette (assets/motif_04.svg, angularity=0.92, fill=#6E779C).",
+          "usable_elements": [
+            "Role=symbol_and_silhouette",
+            "Color anchor: #193450, #2F2729, #4775B7",
+            "Reusable traced silhouette assets/motif_04.svg (angularity=0.92)"
+          ],
+          "avoid": []
+        },
+        {
+          "author": "gemini-4-neon",
+          "role": "art-direction",
+          "timestamp": "2026-12-03T17:17:05.884141+00:00",
+          "what_i_see": "Vasos y figuras de barro rojo terracota esmaltados con trazos gruesos en azul cobalto (#4775B7) que representan rostros geométricos de coyote y ojos estilizados.",
+          "usable_elements": [
+            "Usar el contraste terracota + azul cobalto como dupla principal de acentos (CTA primario terracota, badges/estados secundarios azul cobalto)",
+            "Aplicar trazos gruesos (2px solid) que evoquen pintura a pincel sobre cerámica"
+          ],
+          "avoid": []
+        }
+      ]
+    },
+    {
+      "id": "e1_AfqPShwv6DMkJpE6CeLzlgDKFM0W0lF8VWEi5XO9p9gV81mBuRiz",
+      "title": "a close up view of the surface of a piece of paper",
+      "source_url": "https://www.pinterest.com/pin/e1_AfqPShwv6DMkJpE6CeLzlgDKFM0W0lF8VWEi5XO9p9gV81mBuRiz/",
+      "local_path": "references/pin_05.jpg",
+      "dominant_hex_colors": [
+        "#A3988C",
+        "#827060",
+        "#C7C4BF"
+      ],
+      "visual_tags": [
+        "raw-mineral-stone-texture",
+        "sandstone-ochre"
+      ],
+      "why_it_matters": "Pin #5 (surface_texture): High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system.",
+      "contribution_role": "surface_texture",
+      "is_outlier": false,
+      "outlier_reason": "",
+      "ai_observations": [
+        {
+          "author": "pin2brand-vision-math",
+          "role": "color-math",
+          "timestamp": "2026-12-03T18:29:57.354509+00:00",
+          "what_i_see": "Pin #5 [surface_texture]: High tactile grain (score 60.81); anchors #A3988C, #827060, #C7C4BF in the visual system.",
+          "usable_elements": [
+            "Role=surface_texture",
+            "Color anchor: #A3988C, #827060, #C7C4BF",
+            "High-grain surface texture reference (Laplacian=60.81)"
+          ],
+          "avoid": []
+        },
+        {
+          "author": "gemini-4-neon",
+          "role": "texture-craft",
+          "timestamp": "2026-12-03T17:17:06.845341+00:00",
+          "what_i_see": "Textura mineral macro de piedra arenisca/cantera rugosa en tonos arena cálida (#A3988C, #C7C4BF) con micro-relieve natural y sombras orgánicas.",
+          "usable_elements": [
+            "Aplicar assets/texture_surface.jpg como superficie de secciones destacadas y assets/texture_grain.png como velo táctil de grano sobre la interfaz"
+          ],
+          "avoid": [
+            "Nunca usar fondos blancos puros (#FFFFFF) sin calidez ni textura"
+          ]
+        }
+      ]
+    }
+  ],
+  "visual_assets": {
+    "shape_language": "angular",
+    "angularity": 0.904,
+    "motifs": [
+      {
+        "id": "motif_01",
+        "source_pin_index": 1,
+        "fill_hex": "#846548",
+        "svg_path": "M 54.6 7.0 L 62.4 22.6 L 70.2 20.0 L 88.4 37.0 L 71.5 40.9 L 67.6 47.4 L 72.8 85.2 L 57.2 81.3 L 54.6 93.0 L 48.0 93.0 L 48.0 69.5 L 42.8 60.4 L 37.6 61.7 L 42.8 73.5 L 33.7 73.5 L 28.5 60.4 L 23.3 61.7 L 19.4 81.3 L 14.2 81.3 L 11.6 73.5 L 14.2 57.8 L 23.3 60.4 L 22.0 55.2 L 16.8 55.2 L 18.1 46.1 L 38.9 48.7 L 44.1 53.9 L 53.3 51.3 L 52.0 42.2 L 42.8 37.0 L 50.7 37.0 L 45.4 12.2 L 53.3 12.2 Z",
+        "area_ratio": 0.172,
+        "angularity": 0.879,
+        "raggedness": 5.69,
+        "svg_file": "assets/motif_01.svg"
+      },
+      {
+        "id": "motif_02",
+        "source_pin_index": 2,
+        "fill_hex": "#BF483C",
+        "svg_path": "M 42.0 17.0 L 47.0 26.0 L 55.0 24.0 L 53.0 33.0 L 60.0 35.0 L 60.0 38.0 L 53.0 40.0 L 56.0 50.0 L 47.0 47.0 L 44.0 54.0 L 65.0 53.0 L 74.0 58.0 L 79.0 56.0 L 84.0 61.0 L 91.0 61.0 L 89.0 67.0 L 93.0 70.0 L 85.0 70.0 L 90.0 81.0 L 75.0 75.0 L 72.0 83.0 L 67.0 83.0 L 66.0 76.0 L 56.0 83.0 L 50.0 83.0 L 54.0 75.0 L 49.0 70.0 L 44.0 72.0 L 37.0 82.0 L 28.0 83.0 L 27.0 78.0 L 20.0 83.0 L 14.0 82.0 L 19.0 72.0 L 11.0 64.0 L 7.0 64.0 L 7.0 57.0 L 41.0 55.0 L 39.0 46.0 L 29.0 51.0 L 32.0 41.0 L 25.0 36.0 L 33.0 33.0 L 30.0 24.0 L 40.0 26.0 Z",
+        "area_ratio": 0.279,
+        "angularity": 0.933,
+        "raggedness": 5.74,
+        "svg_file": "assets/motif_02.svg"
+      },
+      {
+        "id": "motif_03",
+        "source_pin_index": 3,
+        "fill_hex": "#933C26",
+        "svg_path": "M 68.9 18.3 L 73.4 24.4 L 80.9 19.8 L 82.4 28.9 L 93.0 34.9 L 91.5 44.0 L 74.9 44.0 L 71.9 50.0 L 71.9 74.1 L 79.4 80.2 L 56.8 81.7 L 55.3 62.1 L 38.7 57.5 L 31.1 68.1 L 35.7 80.2 L 26.6 80.2 L 26.6 65.1 L 22.1 63.6 L 17.6 75.6 L 23.6 81.7 L 14.5 81.7 L 13.0 63.6 L 7.0 62.1 L 11.5 50.0 L 19.1 44.0 L 56.8 44.0 Z",
+        "area_ratio": 0.114,
+        "angularity": 0.885,
+        "raggedness": 4.68,
+        "svg_file": "assets/motif_03.svg"
+      },
+      {
+        "id": "motif_04",
+        "source_pin_index": 4,
+        "fill_hex": "#6E779C",
+        "svg_path": "M 21.1 7.0 L 34.7 10.4 L 77.7 7.0 L 78.9 11.5 L 76.6 25.1 L 65.3 25.1 L 60.8 36.4 L 50.6 39.8 L 46.0 35.3 L 42.6 36.4 L 44.9 44.3 L 38.1 48.9 L 51.7 48.9 L 54.0 54.5 L 50.6 55.7 L 50.6 65.8 L 41.5 68.1 L 35.9 80.6 L 30.2 81.7 L 29.1 93.0 L 21.1 90.7 L 21.1 44.3 L 30.2 47.7 L 34.7 44.3 L 21.1 34.2 Z",
+        "area_ratio": 0.226,
+        "angularity": 0.92,
+        "raggedness": 3.35,
+        "svg_file": "assets/motif_04.svg"
+      }
+    ],
+    "textures": [
+      {
+        "id": "surface_primary",
+        "kind": "surface",
+        "source_pin_index": 5,
+        "file": "assets/texture_surface.jpg",
+        "grain_score": 60.81
+      },
+      {
+        "id": "grain_overlay",
+        "kind": "grain",
+        "source_pin_index": 5,
+        "file": "assets/texture_grain.png",
+        "grain_score": 60.81
+      }
+    ],
+    "pattern_file": "assets/pattern_motifs.svg",
+    "grain_file": "assets/texture_grain.png",
+    "grain_opacity": 0.28,
+    "notes": [
+      "Seamless surface tile and high-pass grain overlay extracted directly from Pin #5 (Laplacian grain=60.81).",
+      "Traced 4 SVG silhouettes directly from pins (#1, #2, #3, #4); average angularity=0.904 (angular)."
+    ]
+  },
+  "board_observations": [
+    {
+      "author": "pin2brand-vision-math",
+      "role": "color-math",
+      "timestamp": "2026-12-03T18:29:57.354509+00:00",
+      "what_i_see": "Mathematical scan of 5 pins: tactile_organic surface character (grain=28.49), 70.61% earth tones, warm temperature, and angular silhouette geometry.",
+      "usable_elements": [
+        "CIELAB palette anchored on #32292A + #9B3822 + #5785C6",
+        "Shape language 'angular' (angularity=0.904) governing UI radii",
+        "Real high-pass surface grain overlay: assets/texture_grain.png",
+        "Real traced SVG motif wallpaper: assets/pattern_motifs.svg"
+      ],
+      "avoid": [
+        "Do NOT use glossy corporate SaaS gradients, neon purple/cyan, or glassmorphism",
+        "Do NOT use sterile pure #FFFFFF backgrounds — always use warm sandstone/adobe cream or deep earth charcoal"
+      ]
+    },
+    {
+      "author": "gemini-4-neon",
+      "role": "art-direction",
+      "timestamp": "2026-12-03T17:17:07.852178+00:00",
+      "what_i_see": "El tablero COYOTE BURGUER construye una identidad cohesiva de arte folk artesanal del desierto: siluetas angulosas de coyote y estrella de 8 puntas en rojo terracota, cerámica de barro con trazos azul cobalto y superficies minerales de cantera arenisca.",
+      "usable_elements": [
+        "Combinar geometría angular (radios 0px-6px, bordes 2px solid, sombras duras 4px 4px 0px) con la capa real de grano mineral (assets/texture_grain.png)",
+        "Reservar terracota (#9B3822) para CTAs/foco principal, azul cobalto (#5785C6) para badges/etiquetas secundarias y carbón tierra (#32292A) + arena (#C3B4A5) para lienzos"
+      ],
+      "avoid": [
+        "Evitar estética genérica de SaaS blanco/morado, sombras difusas suaves y tipografías corporativas neutras"
+      ]
+    }
+  ]
+}

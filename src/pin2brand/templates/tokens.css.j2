@@ -34,4 +34,17 @@
   --brand-radius-pill: {{ manifest.frontend_ui_rules.border_radius_tokens.pill }};
   --brand-border: {{ manifest.frontend_ui_rules.border_style }};
   --brand-shadow: {{ manifest.frontend_ui_rules.shadow_style }};
+
+  /* Real Extracted Visual Assets (from source pins) */
+  --brand-shape-language: {{ manifest.visual_assets.shape_language }};
+  --brand-grain-opacity: {{ manifest.visual_assets.grain_opacity }};
+{% if manifest.visual_assets.textures %}
+  --brand-surface-url: url('{{ manifest.visual_assets.textures[0].file }}');
+{% endif %}
+{% if manifest.visual_assets.grain_file %}
+  --brand-grain-url: url('{{ manifest.visual_assets.grain_file }}');
+{% endif %}
+{% if manifest.visual_assets.pattern_file %}
+  --brand-pattern-url: url('{{ manifest.visual_assets.pattern_file }}');
+{% endif %}
 }

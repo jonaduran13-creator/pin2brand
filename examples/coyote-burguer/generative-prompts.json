@@ -3,23 +3,23 @@
   "aesthetic_archetype": "Artisanal Desert Folk & Handcrafted Street-Food Identity",
   "palette_hex": [
     "#32292A",
-    "#CEB59B",
-    "#9B3821",
-    "#5784C5"
+    "#C3B4A5",
+    "#9B3822",
+    "#5785C6"
   ],
   "global_style_prefix": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture",
-  "global_style_suffix": "anchored in #32292A earth, #9B3821 burnt terracotta, and #5784C5 cobalt slate, tactile sandstone grain, natural warm studio lighting",
+  "global_style_suffix": "anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting",
   "negative_prompt": "modern corporate SaaS UI, glossy plastic 3D render, cyberpunk neon, sterile white background, generic stock clipart",
   "midjourney": {
     "parameters": "--v 6.1 --stylize 250 --ar 4:5",
-    "hero_command": "/imagine prompt: Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, signature hero shot on raw sandstone & handcrafted ceramic tableware, warm directional lighting, anchored in #32292A earth, #9B3821 burnt terracotta, and #5784C5 cobalt slate, tactile sandstone grain, natural warm studio lighting --v 6.1 --stylize 250 --ar 4:5",
-    "mascot_command": "/imagine prompt: Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, folk-art mascot illustration, bold block-print terracotta and cobalt linework, distressed ink stamp feel, anchored in #32292A earth, #9B3821 burnt terracotta, and #5784C5 cobalt slate, tactile sandstone grain, natural warm studio lighting --v 6.1 --stylize 250 --ar 4:5"
+    "hero_command": "/imagine prompt: Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, signature hero shot on raw sandstone & handcrafted ceramic tableware, warm directional lighting, anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting --v 6.1 --stylize 250 --ar 4:5",
+    "mascot_command": "/imagine prompt: Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, folk-art mascot illustration, bold block-print terracotta and cobalt linework, distressed ink stamp feel, anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting --v 6.1 --stylize 250 --ar 4:5"
   },
   "flux_and_imagen_templates": {
-    "hero_photography": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, signature hero shot on raw sandstone & handcrafted ceramic tableware, warm directional lighting, anchored in #32292A earth, #9B3821 burnt terracotta, and #5784C5 cobalt slate, tactile sandstone grain, natural warm studio lighting",
-    "brand_mascot_illustration": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, folk-art mascot illustration, bold block-print terracotta and cobalt linework, distressed ink stamp feel, anchored in #32292A earth, #9B3821 burnt terracotta, and #5784C5 cobalt slate, tactile sandstone grain, natural warm studio lighting",
-    "seamless_background_texture": "Seamless tileable surface texture, raw adobe sandstone and unglazed terracotta clay grain in #32292A and #9B3821, macro top-down",
-    "ui_icon_sticker": "Hand-stamped woodblock badge icon, thick #F6F2EA ink outline, #9B3821 terracotta and #5784C5 cobalt spot colors, isolated"
+    "hero_photography": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, signature hero shot on raw sandstone & handcrafted ceramic tableware, warm directional lighting, anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting",
+    "brand_mascot_illustration": "Artisanal Southwest desert folk art direction, raw terracotta clay and cobalt pigment, hand-printed linocut & ceramic texture, folk-art mascot illustration, bold block-print terracotta and cobalt linework, distressed ink stamp feel, anchored in #32292A earth, #9B3822 burnt terracotta, and #5785C6 cobalt slate, tactile sandstone grain, natural warm studio lighting",
+    "seamless_background_texture": "Seamless tileable surface texture, raw adobe sandstone and unglazed terracotta clay grain in #32292A and #9B3822, macro top-down",
+    "ui_icon_sticker": "Hand-stamped woodblock badge icon, thick #F6F2EA ink outline, #9B3822 terracotta and #5785C6 cobalt spot colors, isolated"
   },
   "style_reference_images": [
     {
@@ -54,17 +54,18 @@
       ]
     },
     {
-      "id": "e1_AfqPShwv6DMkJpE6CeLzlgDKFM0W0lF8VWEi5XO9p9gV81mBuRiz",
-      "title": "a close up view of the surface of a piece of paper",
+      "id": "e1_AfqPShwC8C6f47LiTDWfPjpU_ryr-wPFbUTDg6TtoTqeIuCXddVm",
+      "title": "an image of two red dogs in the grass with chinese characters on them and one dog is standing up",
       "local_path": "references/pin_03.jpg",
       "dominant_hex_colors": [
-        "#AFA69C",
-        "#8E7E6E",
-        "#7C6957"
+        "#656656",
+        "#9B361F",
+        "#7C5541"
       ],
       "visual_tags": [
-        "raw-mineral-stone-texture",
-        "sandstone-ochre"
+        "folk-coyote-motif",
+        "bold-flat-illustration",
+        "terracotta-red"
       ]
     },
     {
@@ -72,9 +73,9 @@
       "title": "several clay cups with designs on them sitting on a blue table top next to each other",
       "local_path": "references/pin_04.jpg",
       "dominant_hex_colors": [
-        "#19344F",
-        "#302729",
-        "#4674B6"
+        "#193450",
+        "#2F2729",
+        "#4775B7"
       ],
       "visual_tags": [
         "handcrafted-ceramics",
@@ -82,18 +83,17 @@
       ]
     },
     {
-      "id": "e1_AfqPShwC8C6f47LiTDWfPjpU_ryr-wPFbUTDg6TtoTqeIuCXddVm",
-      "title": "an image of two red dogs in the grass with chinese characters on them and one dog is standing up",
+      "id": "e1_AfqPShwv6DMkJpE6CeLzlgDKFM0W0lF8VWEi5XO9p9gV81mBuRiz",
+      "title": "a close up view of the surface of a piece of paper",
       "local_path": "references/pin_05.jpg",
       "dominant_hex_colors": [
-        "#666757",
-        "#9B361F",
-        "#785642"
+        "#A3988C",
+        "#827060",
+        "#C7C4BF"
       ],
       "visual_tags": [
-        "folk-coyote-motif",
-        "bold-flat-illustration",
-        "terracotta-red"
+        "raw-mineral-stone-texture",
+        "sandstone-ochre"
       ]
     }
   ],

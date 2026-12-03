@@ -22,9 +22,9 @@ When you ask an AI coding agent (**Antigravity, Cursor, Claude Code, Windsurf, B
 **Pin2Brand** bridges that gap:
 1. **Scrapes** any public Pinterest board (via internal `BoardResource`/`BoardFeedResource` API, RSS upgrade, or HTML hydration) — or ingests any **local image folder**.
 2. **Computes deterministic Color & Texture Math**: Runs **K-Means clustering in perceptual CIELAB (`L*a*b*`) space**, measures **2D Laplacian surface grain** and **earth-tone balance**, and verifies **WCAG 2.1 contrast ratios**.
-3. **Generates a Dynamic Contact Sheet (`contact_sheet.jpg`)**: A numbered 4-column visual reference grid (`#1..#N`) with per-pin HEX swatches.
-4. **Synthesizes Art Direction**: Supports **Gemini Vision**, **OpenAI (`gpt-4o`)**, **Local Ollama (`llama3.2-vision` / `qwen2.5-vl`)**, or a **100% free deterministic offline synthesizer**.
-5. **Exports 11 Multi-Agent & Design Artifacts** ready to drop into your repo, Figma, or image generator.
+3. **Extracts Real Visual Assets (`assets/`)**: Generates a seamless photographic surface tile (`texture_surface.jpg`), a high-pass physical grain overlay (`texture_grain.png`), traced SVG silhouettes (`motif_*.svg`) with measured angularity/shape language, and a repeatable SVG motif pattern (`pattern_motifs.svg`).
+4. **Collaborative Multi-AI Visual Ledger**: Every AI model or coding agent that inspects the board or individual pins leaves signed, append-only observations (`what_i_see`, `usable_elements`, `avoid`) via `pin2brand observe` or MCP `append_visual_observation` — so future AIs build on prior observations instead of starting from scratch.
+5. **Exports Multi-Agent & Design Artifacts** ready to drop into your repo, Figma, or image generator.
 
 ---
 

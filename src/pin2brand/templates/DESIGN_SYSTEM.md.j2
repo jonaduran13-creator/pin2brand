@@ -86,3 +86,26 @@
 - **Generative Style Prefix:** `{{ manifest.generative_ai_prompts.global_style_prefix }}`
 - **Generative Style Suffix:** `{{ manifest.generative_ai_prompts.global_style_suffix }}`
 - **Negative Prompt:** `{{ manifest.generative_ai_prompts.negative_prompt }}`
+
+---
+
+## 7. Real Extracted Visual Assets & Collaborative AI Visual Ledger
+
+- **Shape Language:** `{{ manifest.visual_assets.shape_language }}` (angularity: `{{ manifest.visual_assets.angularity }}`)
+- **Seamless Surface Tile:** `{{ manifest.visual_assets.textures[0].file if manifest.visual_assets.textures else 'N/A' }}`
+- **High-Pass Grain Overlay:** `{{ manifest.visual_assets.grain_file or 'N/A' }}`
+- **Traced SVG Motif Pattern:** `{{ manifest.visual_assets.pattern_file or 'N/A' }}`
+
+### Board-Level AI Observations
+{% for obs in manifest.board_observations -%}
+- **[{{ obs.author }} | {{ obs.role }} | {{ obs.timestamp }}]**
+  - *Observed:* {{ obs.what_i_see }}
+  - *Use:* {{ obs.usable_elements | join('; ') }}
+{% if obs.avoid %}  - *Avoid:* {{ obs.avoid | join('; ') }}{% endif %}
+{% endfor %}
+
+### Per-Pin AI Observations
+{% for rp in manifest.reference_pins -%}
+- **Pin #{{ loop.index }} ({{ rp.title }})**:
+{% for obs in rp.ai_observations %}  - `[{{ obs.author }}]` {{ obs.what_i_see }} *(Use: {{ obs.usable_elements | join(', ') }})*
+{% endfor %}{% endfor %}

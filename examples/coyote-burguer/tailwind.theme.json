@@ -2,12 +2,12 @@
   "colors": {
     "brand": {
       "bg-primary": "#32292A",
-      "bg-secondary": "#CEB59B",
+      "bg-secondary": "#C3B4A5",
       "surface": "#262320",
       "text-primary": "#F6F2EA",
-      "text-secondary": "#CEB59B",
-      "accent-primary": "#9B3821",
-      "accent-secondary": "#5784C5",
+      "text-secondary": "#C3B4A5",
+      "accent-primary": "#9B3822",
+      "accent-secondary": "#5785C6",
       "warning": "#D97706",
       "success": "#15803D"
     }
@@ -35,9 +35,9 @@
     ]
   },
   "borderRadius": {
-    "sm": "2px",
-    "md": "6px",
-    "lg": "10px",
+    "sm": "0px",
+    "md": "2px",
+    "lg": "6px",
     "pill": "9999px"
   },
   "boxShadow": {

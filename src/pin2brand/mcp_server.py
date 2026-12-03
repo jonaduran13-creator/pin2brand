@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,7 @@ except ImportError:  # mcp < 2.0 fallback
     from mcp.server.fastmcp import FastMCP as MCPServer  # type: ignore[no-redef]
 
 from .exporter import run_pin2brand_pipeline
+from .synthesizer import append_observation_to_board
 
 mcp = MCPServer("pin2brand")
 
@@ -77,6 +79,55 @@ async def extract_pinterest_visual_identity(
         "output_dir": str(result["output_dir"].resolve()),
         "artifacts": {k: str(v.resolve()) for k, v in result["artifacts"].items()},
         "visual_identity": result["manifest"].model_dump(),
+    }
+
+
+def _resolve_safe_workspace_dir(target_dir: str) -> Path:
+    workspace_root = Path(os.getenv("PIN2BRAND_MCP_WORKSPACE_ROOT", str(Path.cwd()))).resolve()
+    candidate = Path(target_dir)
+    resolved = (
+        candidate.resolve()
+        if candidate.is_absolute()
+        else (workspace_root / candidate).resolve()
+    )
+    if not resolved.is_relative_to(workspace_root):
+        raise ValueError(
+            f"Path traversal blocked: '{target_dir}' resolves outside workspace root '{workspace_root}'."
+        )
+    return resolved
+
+
+@mcp.tool()
+async def append_visual_observation(
+    board_dir: str,
+    author: str,
+    what_i_see: str,
+    usable_elements: list[str] | None = None,
+    avoid: list[str] | None = None,
+    role: str = "art-direction",
+    pin_index: int | None = None,
+) -> dict[str, Any]:
+    """Append a signed AI visual observation to an existing Pin2Brand board or specific pin (1-based).
+
+    Preserves all prior AI observations (append-only) and re-exports AGENTS.md, SKILL.md,
+    DESIGN_SYSTEM.md, visual-identity.json, and brand-preview.html.
+    """
+    safe_dir = _resolve_safe_workspace_dir(board_dir)
+    manifest, artifacts = await asyncio.to_thread(
+        append_observation_to_board,
+        board_dir=safe_dir,
+        author=author,
+        what_i_see=what_i_see,
+        usable_elements=usable_elements or [],
+        avoid=avoid or [],
+        role=role,
+        pin_index=pin_index,
+    )
+    return {
+        "project_name": manifest.project_name,
+        "target": f"pin_{pin_index}" if pin_index is not None else "board",
+        "board_observations_count": len(manifest.board_observations),
+        "artifacts": {k: str(v.resolve()) for k, v in artifacts.items()},
     }
 
 

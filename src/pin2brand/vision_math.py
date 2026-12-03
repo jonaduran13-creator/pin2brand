@@ -609,6 +609,14 @@ def analyze_board_visuals(
         output_path=contact_sheet_path,
     )
 
+    from .motifs import extract_visual_assets
+
+    visual_assets = extract_visual_assets(
+        pins=valid_pins,
+        pin_summaries=pin_summaries,
+        board_dir=contact_sheet_path.parent,
+    )
+
     warm_weight = sum(c.percentage for c in global_clusters if c.temperature == "warm")
     cool_weight = sum(c.percentage for c in global_clusters if c.temperature == "cool")
     if warm_weight > cool_weight * 1.2:
@@ -662,4 +670,5 @@ def analyze_board_visuals(
         texture_grain_score=avg_texture,
         surface_character=surface_char,
         earth_tone_ratio=earth_share,
+        visual_assets=visual_assets,
     )

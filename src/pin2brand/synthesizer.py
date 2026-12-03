@@ -29,6 +29,7 @@ from .models import (
     TypographyRule,
     TypographySystem,
     VisualIdentityManifest,
+    VisualObservation,
 )
 from .vision_math import delta_e_ciede2000, hex_to_rgb, wcag_contrast_ratio
 
@@ -36,15 +37,18 @@ SYSTEM_PROMPT = """You are a Staff Design Systems Architect and Creative Directo
 You are given:
 1. A numbered Contact Sheet (contact_sheet.jpg) of Pinterest inspiration pins (#1..#N) with their mathematical HEX swatches.
 2. High-resolution individual pins from the board to inspect fine textures, typography, photography lighting, and illustration styles.
-3. The mathematical CIELAB K-Means color clusters, percentages, temperatures, texture grain score, and WCAG contrast metrics.
-4. Pin titles and metadata.
+3. The mathematical CIELAB K-Means color clusters, percentages, temperatures, texture grain score, extracted SVG shape language, and WCAG contrast metrics.
+4. Pin titles, metadata, and ANY prior visual observations written by previous AI models (if present).
 
 Your job is to compile a cohesive, agent-ready Visual Identity Manifest (strict JSON matching the schema):
 - COLOR SYSTEM: Ground your palette in the mathematical CIELAB HEX values provided! Assign them to semantic UI roles (background_primary, background_secondary, surface_card, text_primary, text_secondary, accent_primary, accent_secondary, semantic_warning, semantic_success). Ensure WCAG AA contrast (>= 4.5:1) between text and backgrounds. Define forbidden_colors that violate the board's vibe.
 - TYPOGRAPHY: Infer the typography style seen in or matching the board's visual heritage, and map it to REAL, FREE Google Fonts. Provide a valid Google Fonts CSS2 URL importing all recommended families.
-- FRONTEND UI RULES: Translate the visual mood into concrete CSS tokens (border_radius_tokens, border_style, exact box-shadow CSS, layout_grid_style, textures/grain/halftone effects) and explicit component_guidelines + anti_patterns so front-end coding agents avoid generic Tailwind defaults.
+- FRONTEND UI RULES: Translate the visual mood and extracted shape_language into concrete CSS tokens (border_radius_tokens, border_style, exact box-shadow CSS, layout_grid_style, textures/grain/halftone effects) and explicit component_guidelines + anti_patterns so front-end coding agents avoid generic Tailwind defaults.
 - GENERATIVE AI PROMPTS: Produce rich, copy-pasteable prompt prefixes, suffixes, negative prompts, Midjourney parameters, and 4 use-case templates tailored to the board's exact medium, lighting, color palette, and texture.
-- REFERENCE PINS: Annotate the pins (#1..#N) with concise visual_tags and why_it_matters for agents."""
+- COLLABORATIVE AI VISUAL LEDGER (CRITICAL):
+  - For EACH pin (#1..#N), populate `ai_observations` with a signed `VisualObservation` describing literally WHAT YOU SEE in that image (objects, craft materials, textures, motifs, composition, lighting), `usable_elements` (what downstream coding/design/image AIs should extract and use from it), and `avoid`.
+  - For the whole board, populate `board_observations` with a holistic `VisualObservation` synthesizing how the pins work together as a unified visual language.
+  - If prior AI observations are provided in the prompt, DO NOT erase or contradict them blindly — build upon them with new details you notice."""
 
 CAPTION_STOPWORDS = {
     "the", "and", "for", "with", "pin", "reference", "board", "design", "ideas",
@@ -404,9 +408,21 @@ def _synthesize_heuristic(
     border_ink = accent_1.hex if (is_dark_dominant and report.earth_tone_ratio >= 25.0) else text_pri_hex
     border_style = f"{border_px}px solid {border_ink}"
 
+    shape_lang = report.visual_assets.shape_language
     if is_low_sat_minimal:
         radii = BorderRadiusTokens(sm="0px", md="2px", lg="4px", pill="9999px")
         shadow_style = "none"
+    elif shape_lang == "angular":
+        offset_px = 4 if report.texture_grain_score >= 22.0 or is_high_chroma_bold else 3
+        radii = BorderRadiusTokens(sm="0px", md="2px", lg="6px", pill="9999px")
+        shadow_style = f"{offset_px}px {offset_px}px 0px {'#14110F' if is_dark_dominant else text_pri_hex}"
+    elif shape_lang == "organic":
+        radii = BorderRadiusTokens(sm="6px", md="12px", lg="18px", pill="9999px")
+        shadow_style = (
+            f"0 6px 18px -4px rgba({accent_1.rgb[0]}, {accent_1.rgb[1]}, {accent_1.rgb[2]}, 0.18)"
+            if report.contrast_polarity == "light_airy"
+            else f"3px 3px 0px {'#14110F' if is_dark_dominant else text_pri_hex}"
+        )
     elif report.surface_character == "graphic_flat" or is_high_chroma_bold:
         offset_px = 5 if report.average_saturation >= 0.42 else 4
         radii = BorderRadiusTokens(sm="2px", md="6px", lg="10px", pill="9999px")
@@ -731,12 +747,33 @@ def _synthesize_heuristic(
         ),
     )
 
+    now_iso = datetime.now(timezone.utc).isoformat()
     summary_map = {s.pin_id: s for s in report.pin_summaries}
+    motif_by_pin = {m.source_pin_index: m for m in report.visual_assets.motifs}
     ref_pins: list[ReferencePin] = []
     for p in board.pins:
         p_sum = summary_map.get(p.pin_id)
         v_tags, rationale = _infer_pin_visual_tags(p.title, p.description, p_sum)
         rel_path = f"references/{Path(p.local_path).name}" if p.local_path else ""
+        motif_note = ""
+        usable_pin_items = [
+            f"Color anchor: {', '.join(p_sum.dominant_hex_colors)}" if p_sum and p_sum.dominant_hex_colors else "Palette anchor"
+        ]
+        if p.index in motif_by_pin:
+            m = motif_by_pin[p.index]
+            motif_note = f" Extracted SVG silhouette ({m.svg_file}, angularity={m.angularity}, fill={m.fill_hex})."
+            usable_pin_items.append(f"Reusable traced silhouette {m.svg_file} (angularity={m.angularity})")
+        if p_sum and p_sum.texture_score >= 30.0:
+            usable_pin_items.append(f"High-grain surface texture reference (Laplacian={p_sum.texture_score})")
+
+        math_pin_obs = VisualObservation(
+            author="pin2brand-vision-math",
+            role="color-math",
+            timestamp=now_iso,
+            what_i_see=f"Pin #{p.index} ('{p.title}'): {rationale}{motif_note}",
+            usable_elements=usable_pin_items,
+            avoid=[],
+        )
         ref_pins.append(
             ReferencePin(
                 id=p.pin_id,
@@ -746,13 +783,36 @@ def _synthesize_heuristic(
                 dominant_hex_colors=p_sum.dominant_hex_colors if p_sum else [],
                 visual_tags=v_tags,
                 why_it_matters=f"Pin #{p.index}: {rationale}",
+                ai_observations=[math_pin_obs],
             )
         )
+
+    asset_usable = [
+        f"CIELAB palette anchored on {primary_bg_hex} + {accent_1.hex} + {accent_2.hex}",
+        f"Shape language '{report.visual_assets.shape_language}' (angularity={report.visual_assets.angularity}) governing UI radii",
+    ]
+    if report.visual_assets.grain_file:
+        asset_usable.append(f"Real high-pass surface grain overlay: {report.visual_assets.grain_file}")
+    if report.visual_assets.pattern_file:
+        asset_usable.append(f"Real traced SVG motif wallpaper: {report.visual_assets.pattern_file}")
+
+    board_math_obs = VisualObservation(
+        author="pin2brand-vision-math",
+        role="color-math",
+        timestamp=now_iso,
+        what_i_see=(
+            f"Mathematical scan of {len(board.pins)} pins: {report.surface_character} surface character "
+            f"(grain={report.texture_grain_score}), {report.earth_tone_ratio}% earth tones, "
+            f"{report.overall_temperature} temperature, and {report.visual_assets.shape_language} silhouette geometry."
+        ),
+        usable_elements=asset_usable,
+        avoid=anti_patterns[:2],
+    )
 
     return VisualIdentityManifest(
         project_name=board.board_title,
         board_url=board.canonical_url,
-        generated_at=datetime.now(timezone.utc).isoformat(),
+        generated_at=now_iso,
         brand_essence_summary=(
             f"Visual identity compiled from {len(board.pins)} references in '{board.board_title}'. "
             f"Defined by {archetype.lower()}, {report.surface_character} surfaces (grain {report.texture_grain_score}), "
@@ -770,10 +830,31 @@ def _synthesize_heuristic(
         frontend_ui_rules=ui_rules,
         generative_ai_prompts=prompts,
         reference_pins=ref_pins,
+        visual_assets=report.visual_assets,
+        board_observations=[board_math_obs],
     )
 
 
-def _build_llm_user_prompt(board: ScrapedBoard, report: BoardMathReport) -> str:
+def _merge_observations(
+    prior: list[VisualObservation],
+    incoming: list[VisualObservation],
+) -> list[VisualObservation]:
+    """Append-only merge of VisualObservations, deduplicating identical (author, what_i_see) entries."""
+    merged: list[VisualObservation] = list(prior)
+    seen = {(obs.author.strip().lower(), obs.what_i_see.strip().lower()) for obs in merged}
+    for obs in incoming:
+        key = (obs.author.strip().lower(), obs.what_i_see.strip().lower())
+        if key not in seen and obs.what_i_see.strip():
+            seen.add(key)
+            merged.append(obs)
+    return merged
+
+
+def _build_llm_user_prompt(
+    board: ScrapedBoard,
+    report: BoardMathReport,
+    prior_manifest: VisualIdentityManifest | None = None,
+) -> str:
     cluster_lines = "\n".join(
         f"- {c.hex}: {c.percentage}% | role={c.suggested_role} | temp={c.temperature} | "
         f"lum={c.relative_luminance} | sat={c.saturation} | best_text={c.best_contrast_text} (WCAG {c.contrast_ratio_on_best}:1)"
@@ -783,16 +864,36 @@ def _build_llm_user_prompt(board: ScrapedBoard, report: BoardMathReport) -> str:
         f"- Pin #{p.index} (id={p.pin_id}): title='{p.title}' | desc='{p.description[:120]}' | local_path='{p.local_path}' | source_url='{p.pin_url}'"
         for p in board.pins
     )
+    prior_block = ""
+    if prior_manifest is not None:
+        prior_board_notes = "\n".join(
+            f"  * [{o.author} | {o.role}]: {o.what_i_see} | USE: {', '.join(o.usable_elements)}"
+            for o in prior_manifest.board_observations
+        )
+        prior_pin_notes = []
+        for rp in prior_manifest.reference_pins:
+            for o in rp.ai_observations:
+                prior_pin_notes.append(
+                    f"  * Pin id={rp.id} [{o.author} | {o.role}]: {o.what_i_see} | USE: {', '.join(o.usable_elements)}"
+                )
+        if prior_board_notes or prior_pin_notes:
+            prior_block = (
+                "\n\nPrior AI Observations (PRESERVE & BUILD UPON THESE — add new insights you observe):\n"
+                + (f"Board-level:\n{prior_board_notes}\n" if prior_board_notes else "")
+                + (f"Pin-level:\n" + "\n".join(prior_pin_notes) + "\n" if prior_pin_notes else "")
+            )
+
     return (
         f"Board Title: {board.board_title}\n"
         f"Board URL: {board.canonical_url}\n"
         f"Generated Timestamp: {datetime.now(timezone.utc).isoformat()}\n"
         f"Overall Mathematical Temp: {report.overall_temperature} | Polarity: {report.contrast_polarity} | "
         f"Avg Sat: {report.average_saturation} | Texture Grain Score: {report.texture_grain_score} ({report.surface_character}) | "
-        f"Earth-Tone Ratio: {report.earth_tone_ratio}%\n\n"
+        f"Earth-Tone Ratio: {report.earth_tone_ratio}% | Traced Shape Language: {report.visual_assets.shape_language} (angularity={report.visual_assets.angularity})\n\n"
         f"Mathematical CIELAB Global Color Clusters:\n{cluster_lines}\n\n"
-        f"Scraped Reference Pins ({len(board.pins)} total):\n{pin_lines}\n\n"
-        "Analyze the contact sheet and individual high-res pins carefully and output the complete VisualIdentityManifest JSON."
+        f"Scraped Reference Pins ({len(board.pins)} total):\n{pin_lines}"
+        f"{prior_block}\n\n"
+        "Analyze the contact sheet and individual high-res pins carefully. Populate both `board_observations` and each pin's `ai_observations` with signed observations describing what you see and what downstream agents should use, and output the complete VisualIdentityManifest JSON."
     )
 
 
@@ -800,15 +901,22 @@ def _reconcile_manifest_pins(
     manifest: VisualIdentityManifest,
     board: ScrapedBoard,
     report: BoardMathReport,
+    prior_manifest: VisualIdentityManifest | None = None,
 ) -> VisualIdentityManifest:
     summary_map = {s.pin_id: s for s in report.pin_summaries}
     llm_pin_map = {rp.id: rp for rp in manifest.reference_pins}
+    prior_pin_map = {rp.id: rp for rp in prior_manifest.reference_pins} if prior_manifest else {}
     reconciled_pins: list[ReferencePin] = []
     for p in board.pins:
         llm_rp = llm_pin_map.get(p.pin_id)
+        prior_rp = prior_pin_map.get(p.pin_id)
         p_sum = summary_map.get(p.pin_id)
         fallback_tags, fallback_why = _infer_pin_visual_tags(p.title, p.description, p_sum)
         rel_path = f"references/{Path(p.local_path).name}" if p.local_path else ""
+        merged_pin_obs = _merge_observations(
+            prior_rp.ai_observations if prior_rp else [],
+            llm_rp.ai_observations if llm_rp else [],
+        )
         reconciled_pins.append(
             ReferencePin(
                 id=p.pin_id,
@@ -826,10 +934,16 @@ def _reconcile_manifest_pins(
                     if llm_rp and llm_rp.why_it_matters
                     else f"Pin #{p.index}: {fallback_why}"
                 ),
+                ai_observations=merged_pin_obs,
             )
         )
     manifest.reference_pins = reconciled_pins
     manifest.board_url = board.canonical_url
+    manifest.visual_assets = report.visual_assets
+    manifest.board_observations = _merge_observations(
+        prior_manifest.board_observations if prior_manifest else [],
+        manifest.board_observations,
+    )
     manifest.color_system = _enforce_wcag_on_color_system(manifest.color_system)
     manifest.frontend_ui_rules.shadow_style = _sanitize_css_declaration_value(
         manifest.frontend_ui_rules.shadow_style, "none"
@@ -845,6 +959,7 @@ def _synthesize_with_gemini(
     report: BoardMathReport,
     model_name: str,
     api_key: str,
+    prior_manifest: VisualIdentityManifest | None = None,
 ) -> VisualIdentityManifest:
     """Invoke Gemini Vision REST API directly via httpx (zero google-genai/cryptography bloat)."""
     parts: list[dict[str, object]] = []
@@ -862,7 +977,7 @@ def _synthesize_with_gemini(
 
     schema_json = json.dumps(VisualIdentityManifest.model_json_schema(), indent=2)
     prompt_text = (
-        f"{_build_llm_user_prompt(board, report)}\n\n"
+        f"{_build_llm_user_prompt(board, report, prior_manifest=prior_manifest)}\n\n"
         f"Return ONLY valid JSON conforming strictly to this JSON Schema:\n{schema_json}"
     )
     parts.append({"text": prompt_text})
@@ -896,12 +1011,13 @@ def _synthesize_with_openai(
     report: BoardMathReport,
     model_name: str,
     api_key: str,
+    prior_manifest: VisualIdentityManifest | None = None,
 ) -> VisualIdentityManifest:
     """Invoke OpenAI Vision API (e.g. gpt-4o / gpt-4.1-mini) via httpx."""
     cs_b64 = base64.b64encode(Path(report.contact_sheet_path).read_bytes()).decode("ascii")
     schema_json = json.dumps(VisualIdentityManifest.model_json_schema(), indent=2)
     prompt = (
-        f"{_build_llm_user_prompt(board, report)}\n\n"
+        f"{_build_llm_user_prompt(board, report, prior_manifest=prior_manifest)}\n\n"
         f"Return ONLY valid JSON conforming strictly to this JSON Schema:\n{schema_json}"
     )
     resp = httpx.post(
@@ -937,11 +1053,12 @@ def _synthesize_with_ollama(
     board: ScrapedBoard,
     report: BoardMathReport,
     model_name: str,
+    prior_manifest: VisualIdentityManifest | None = None,
 ) -> VisualIdentityManifest:
     """Invoke a local Ollama vision model (e.g. qwen2.5-vl or llama3.2-vision)."""
     host = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
     cs_b64 = base64.b64encode(Path(report.contact_sheet_path).read_bytes()).decode("ascii")
-    prompt = _build_llm_user_prompt(board, report)
+    prompt = _build_llm_user_prompt(board, report, prior_manifest=prior_manifest)
     resp = httpx.post(
         f"{host}/api/chat",
         json={
@@ -967,11 +1084,19 @@ def synthesize_identity(
     model_name: str = "gemini-2.5-flash",
     force_offline: bool = False,
     provider: str = "auto",
+    prior_manifest: VisualIdentityManifest | None = None,
 ) -> tuple[VisualIdentityManifest, str]:
-    """Synthesize VisualIdentityManifest via Gemini, OpenAI, Ollama, or deterministic visual fallback."""
+    """Synthesize VisualIdentityManifest via Gemini, OpenAI, Ollama, or deterministic visual fallback.
+
+    Preserves all prior AI observations in `prior_manifest` (append-only collaborative ledger).
+    """
     load_dotenv()
+
+    def _finalize(m: VisualIdentityManifest) -> VisualIdentityManifest:
+        return _reconcile_manifest_pins(m, board, report, prior_manifest=prior_manifest)
+
     if force_offline or provider == "offline":
-        return _synthesize_heuristic(board, report), "heuristic_offline"
+        return _finalize(_synthesize_heuristic(board, report)), "heuristic_offline"
 
     gemini_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
@@ -983,24 +1108,73 @@ def synthesize_identity(
         elif openai_key:
             chosen = "openai"
         else:
-            return _synthesize_heuristic(board, report), "heuristic_no_api_key"
+            return _finalize(_synthesize_heuristic(board, report)), "heuristic_no_api_key"
 
     try:
         if chosen == "gemini":
             if not gemini_key:
                 raise RuntimeError("GEMINI_API_KEY not set")
-            return _synthesize_with_gemini(board, report, model_name, gemini_key), f"gemini_vision:{model_name}"
+            return _finalize(_synthesize_with_gemini(board, report, model_name, gemini_key, prior_manifest=prior_manifest)), f"gemini_vision:{model_name}"
         if chosen == "openai":
             if not openai_key:
                 raise RuntimeError("OPENAI_API_KEY not set")
             oa_model = model_name if not model_name.startswith("gemini") else "gpt-4o"
-            return _synthesize_with_openai(board, report, oa_model, openai_key), f"openai_vision:{oa_model}"
+            return _finalize(_synthesize_with_openai(board, report, oa_model, openai_key, prior_manifest=prior_manifest)), f"openai_vision:{oa_model}"
         if chosen == "ollama":
             ol_model = model_name if not model_name.startswith("gemini") else "llama3.2-vision"
-            return _synthesize_with_ollama(board, report, ol_model), f"ollama_vision:{ol_model}"
+            return _finalize(_synthesize_with_ollama(board, report, ol_model, prior_manifest=prior_manifest)), f"ollama_vision:{ol_model}"
     except Exception as exc:
-        manifest = _synthesize_heuristic(board, report)
+        manifest = _finalize(_synthesize_heuristic(board, report))
         manifest.brand_essence_summary += f" (Fallback note: {chosen} unavailable: {exc})"
         return manifest, f"heuristic_fallback({type(exc).__name__})"
 
-    return _synthesize_heuristic(board, report), "heuristic_no_api_key"
+    return _finalize(_synthesize_heuristic(board, report)), "heuristic_no_api_key"
+
+
+def append_observation_to_board(
+    board_dir: Path,
+    author: str,
+    what_i_see: str,
+    usable_elements: list[str] | None = None,
+    avoid: list[str] | None = None,
+    role: str = "art-direction",
+    pin_index: int | None = None,
+) -> tuple[VisualIdentityManifest, dict[str, Path]]:
+    """Append a signed AI visual observation to a pin (1-based) or whole board and re-export all artifacts."""
+    from .exporter import export_brand_kit
+
+    manifest_path = board_dir / "visual-identity.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(
+            f"No visual-identity.json found in {board_dir}. Run `pin2brand analyze` first."
+        )
+
+    manifest = VisualIdentityManifest.model_validate_json(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    obs = VisualObservation(
+        author=author.strip() or "unknown-agent",
+        role=role.strip() or "art-direction",
+        timestamp=datetime.now(timezone.utc).isoformat(),
+        what_i_see=what_i_see.strip(),
+        usable_elements=[u.strip() for u in (usable_elements or []) if u.strip()],
+        avoid=[a.strip() for a in (avoid or []) if a.strip()],
+    )
+
+    if pin_index is not None:
+        if pin_index < 1 or pin_index > len(manifest.reference_pins):
+            raise ValueError(
+                f"pin_index {pin_index} out of range (board has {len(manifest.reference_pins)} pins)."
+            )
+        target_pin = manifest.reference_pins[pin_index - 1]
+        target_pin.ai_observations = _merge_observations(target_pin.ai_observations, [obs])
+    else:
+        manifest.board_observations = _merge_observations(manifest.board_observations, [obs])
+
+    cs_path = board_dir / "contact_sheet.jpg"
+    artifacts = export_brand_kit(
+        manifest=manifest,
+        output_dir=board_dir,
+        contact_sheet_path=cs_path if cs_path.exists() else None,
+    )
+    return manifest, artifacts

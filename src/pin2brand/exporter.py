@@ -383,6 +383,16 @@ async def run_pin2brand_pipeline(
     if not downloaded:
         raise RuntimeError(f"Failed to download any valid images from {board.canonical_url}")
 
+    prior_manifest: VisualIdentityManifest | None = None
+    prior_json_path = board_dir / "visual-identity.json"
+    if prior_json_path.exists():
+        try:
+            prior_manifest = VisualIdentityManifest.model_validate_json(
+                prior_json_path.read_text(encoding="utf-8")
+            )
+        except Exception:
+            prior_manifest = None
+
     math_report = await asyncio.to_thread(
         analyze_board_visuals,
         board_title=board.board_title,
@@ -396,6 +406,7 @@ async def run_pin2brand_pipeline(
         model_name=model_name,
         force_offline=force_offline,
         provider=provider,
+        prior_manifest=prior_manifest,
     )
     artifacts = await asyncio.to_thread(
         export_brand_kit,

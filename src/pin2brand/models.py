@@ -124,6 +124,29 @@ class GenerativeAIPrompts(BaseModel):
     use_case_templates: PromptUseCaseTemplates
 
 
+class VisualObservation(BaseModel):
+    """Append-only visual observation signed by an AI model or coding agent."""
+
+    author: str = Field(..., description="Model or agent identifier, e.g. 'gemini-2.5-flash', 'claude-sonnet'")
+    role: str = Field(
+        "art-direction",
+        description="Observation lens: art-direction | texture-craft | ui-engineering | color-math | brand-critique",
+    )
+    timestamp: str = Field(..., description="ISO 8601 UTC timestamp")
+    what_i_see: str = Field(
+        ...,
+        description="Concrete visual description of subjects, materials, lighting, shapes, typography, or composition",
+    )
+    usable_elements: list[str] = Field(
+        default_factory=list,
+        description="Specific visual motifs, textures, or rules that downstream agents SHOULD apply",
+    )
+    avoid: list[str] = Field(
+        default_factory=list,
+        description="Specific visual mistakes or off-brand tropes to avoid",
+    )
+
+
 class ReferencePin(BaseModel):
     """Annotated Pinterest reference pin included in the brand kit."""
 
@@ -134,6 +157,46 @@ class ReferencePin(BaseModel):
     dominant_hex_colors: list[str] = Field(default_factory=list)
     visual_tags: list[str] = Field(default_factory=list)
     why_it_matters: str
+    ai_observations: list[VisualObservation] = Field(
+        default_factory=list,
+        description="Cumulative append-only observations written by AI models that inspected this pin",
+    )
+
+
+class MotifAsset(BaseModel):
+    """A silhouette traced from a real pin (flat figure segmented from its backdrop), as an SVG path in a 100x100 box."""
+
+    id: str
+    source_pin_index: int
+    fill_hex: str = Field(..., description="Color of the segmented figure, taken from the image")
+    svg_path: str = Field(..., description="SVG path 'd' normalized to viewBox 0 0 100 100")
+    area_ratio: float = Field(..., description="Figure area / image area")
+    angularity: float = Field(..., description="0 = fully rounded outline, 1 = fully angular outline")
+    raggedness: float = Field(..., description="Perimeter^2 / (4*pi*area); 1 = circle, higher = jagged")
+    svg_file: str = ""
+
+
+class TextureAsset(BaseModel):
+    """A real surface/grain tile cropped from a pin and made seamless."""
+
+    id: str
+    kind: str = Field(..., description="'surface' (photographic tile) or 'grain' (high-pass overlay)")
+    source_pin_index: int
+    file: str
+    grain_score: float = 0.0
+
+
+class VisualAssets(BaseModel):
+    """Textures, patterns and shapes extracted from the images themselves."""
+
+    shape_language: str = Field("unknown", description="angular | mixed | organic | unknown")
+    angularity: float = 0.0
+    motifs: list[MotifAsset] = Field(default_factory=list)
+    textures: list[TextureAsset] = Field(default_factory=list)
+    pattern_file: str = ""
+    grain_file: str = ""
+    grain_opacity: float = 0.0
+    notes: list[str] = Field(default_factory=list, description="Honest extraction notes/limits")
 
 
 class VisualIdentityManifest(BaseModel):
@@ -149,6 +212,11 @@ class VisualIdentityManifest(BaseModel):
     frontend_ui_rules: FrontendUIRules
     generative_ai_prompts: GenerativeAIPrompts
     reference_pins: list[ReferencePin]
+    visual_assets: VisualAssets = Field(default_factory=VisualAssets)
+    board_observations: list[VisualObservation] = Field(
+        default_factory=list,
+        description="Cumulative append-only holistic observations written by AI models about the whole board",
+    )
 
 
 # --- Internal Pipeline Data Models ---
@@ -217,3 +285,4 @@ class BoardMathReport(BaseModel):
     texture_grain_score: float = 0.0
     surface_character: str = "tactile_organic"  # "tactile_organic" | "graphic_flat" | "photographic_rich"
     earth_tone_ratio: float = 0.0
+    visual_assets: VisualAssets = Field(default_factory=VisualAssets)

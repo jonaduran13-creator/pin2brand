@@ -28,8 +28,15 @@ When invoking an image generator (Midjourney, Flux, Imagen / Nano Banana), alway
 - **Negative Prompt:** `{{ manifest.generative_ai_prompts.negative_prompt }}`
 - **Style Reference Images (`--sref`):** Use `contact_sheet.jpg` or `references/pin_01.jpg`.
 
-## Step 4: Final Visual Audit
+## Step 4: Read & Enrich the Collaborative AI Visual Ledger
+Before finalizing any design or code, review what previous AI models observed across this board and its individual pins:
+{% for obs in manifest.board_observations -%}
+- **[{{ obs.author }} | {{ obs.role }}]:** {{ obs.what_i_see }} (Use: {{ obs.usable_elements | join('; ') }})
+{% endfor %}
+If you spot additional motifs, textures, or constraints in `contact_sheet.jpg` or `references/pin_XX.jpg`, **append your own observation** (append-only) using `pin2brand observe` or the MCP tool `append_visual_observation`.
+
+## Step 5: Final Visual Audit
 Before completing any UI task, verify:
 1. Contrast matches WCAG AA (`{{ manifest.color_system.text_primary.hex }}` on `{{ manifest.color_system.background_primary.hex }}`).
-2. Surface textures (`{{ manifest.frontend_ui_rules.texture_and_effects | join('; ') }}`) are represented.
+2. Extracted real assets (`{{ manifest.visual_assets.grain_file or 'tokens.css' }}`, `{{ manifest.visual_assets.pattern_file or 'motifs' }}`, shape language `{{ manifest.visual_assets.shape_language }}`) are respected.
 3. None of the forbidden patterns appear (`{{ manifest.frontend_ui_rules.anti_patterns | join('; ') }}`).

@@ -218,6 +218,8 @@ def test_simulator_is_dynamic_and_gemini_uses_rest(tmp_path: Path, monkeypatch) 
 
 def test_mcp_security_boundaries() -> None:
     """Ensure MCP server blocks arbitrary local directory scanning and path traversal."""
+    from pin2brand.mcp_server import _resolve_safe_workspace_dir
+
     with pytest.raises(ValueError, match="Local directory scanning via MCP is disabled"):
         validate_mcp_request("C:/Users/Public", "output")
 
@@ -230,8 +232,78 @@ def test_mcp_security_boundaries() -> None:
             "../../outside_workspace",
         )
 
+    with pytest.raises(ValueError, match="Path traversal blocked"):
+        _resolve_safe_workspace_dir("../../outside_workspace")
+
     safe_path = validate_mcp_request(
         "https://mx.pinterest.com/jonathanduransandoval/coyote-burguer/",
         "output",
     )
     assert safe_path.name == "output"
+
+
+def test_real_assets_and_collaborative_ai_ledger(tmp_path: Path) -> None:
+    """Verify real seamless textures, traced SVG silhouettes, and append-only AI Visual Ledger across re-runs."""
+    from pin2brand.synthesizer import append_observation_to_board
+
+    src = tmp_path / "folk-craft-board"
+    src.mkdir()
+
+    # Pin 1: High-contrast sharp diamond motif on cream backdrop (should trace cleanly into SVG)
+    img1 = Image.new("RGB", (300, 300), (240, 232, 220))
+    ImageDraw.Draw(img1).polygon([(150, 45), (245, 150), (150, 255), (55, 150)], fill=(177, 59, 41))
+    img1.save(src / "pin_motif.jpg", format="JPEG")
+
+    # Pin 2: High-grain noisy stone surface (should produce seamless surface + high-pass grain)
+    rng = np.random.default_rng(123)
+    stone = rng.integers(110, 210, size=(300, 300, 3), dtype=np.uint8)
+    Image.fromarray(stone).save(src / "pin_stone.jpg", format="JPEG")
+
+    out_root = tmp_path / "out"
+    res1 = asyncio.run(
+        run_pin2brand_pipeline(board_url=str(src), output_root=out_root, max_pins=5, force_offline=True)
+    )
+    board_dir = res1["output_dir"]
+    va = res1["manifest"].visual_assets
+
+    assert (board_dir / "assets" / "texture_surface.jpg").exists()
+    assert (board_dir / "assets" / "texture_grain.png").exists()
+    assert len(va.motifs) >= 1
+    assert (board_dir / va.motifs[0].svg_file).exists()
+    assert va.pattern_file == "assets/pattern_motifs.svg"
+    assert (board_dir / va.pattern_file).exists()
+    assert va.shape_language in {"angular", "mixed", "organic"}
+
+    # Append a board-level observation and a pin-level observation from two different AIs
+    m2, _ = append_observation_to_board(
+        board_dir=board_dir,
+        author="claude-sonnet",
+        what_i_see="Hand-carved diamond stamp in matte terracotta over sandstone paper.",
+        usable_elements=["Use sharp 45-degree diamond dividers"],
+        avoid=["No glossy gradients"],
+        role="art-direction",
+        pin_index=1,
+    )
+    m3, _ = append_observation_to_board(
+        board_dir=board_dir,
+        author="gemini-4-neon",
+        what_i_see="Cohesive desert craft pairing sharp geometric stamps with raw stone grain.",
+        usable_elements=["Overlay texture_grain.png at 14% opacity"],
+        role="ui-engineering",
+        pin_index=None,
+    )
+    assert any(o.author == "claude-sonnet" for o in m3.reference_pins[0].ai_observations)
+    assert any(o.author == "gemini-4-neon" for o in m3.board_observations)
+
+    # Re-running analyze on the same output_root MUST preserve prior AI observations (append-only!)
+    res2 = asyncio.run(
+        run_pin2brand_pipeline(board_url=str(src), output_root=out_root, max_pins=5, force_offline=True)
+    )
+    assert any(o.author == "claude-sonnet" for o in res2["manifest"].reference_pins[0].ai_observations)
+    assert any(o.author == "gemini-4-neon" for o in res2["manifest"].board_observations)
+
+    agents_md = (board_dir / "AGENTS.md").read_text(encoding="utf-8")
+    html = (board_dir / "brand-preview.html").read_text(encoding="utf-8")
+    assert "gemini-4-neon" in agents_md
+    assert "claude-sonnet" in html
+    assert "assets/texture_grain.png" in html

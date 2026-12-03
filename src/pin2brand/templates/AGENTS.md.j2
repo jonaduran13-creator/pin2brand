@@ -29,3 +29,16 @@
 {% for anti in manifest.frontend_ui_rules.anti_patterns -%}
 - [ ] Verified Violation-Free: {{ anti }}
 {% endfor %}
+
+## 3. Extracted Real Assets & Collaborative AI Visual Ledger
+- **Shape Language:** `{{ manifest.visual_assets.shape_language }}` (angularity `{{ manifest.visual_assets.angularity }}`)
+{% if manifest.visual_assets.grain_file %}- **Real Grain Overlay:** `{{ manifest.visual_assets.grain_file }}` (opacity `{{ manifest.visual_assets.grain_opacity }}`){% endif %}
+{% if manifest.visual_assets.pattern_file %}- **Real Motif Pattern SVG:** `{{ manifest.visual_assets.pattern_file }}` ({{ manifest.visual_assets.motifs | length }} traced silhouettes){% endif %}
+
+### Prior AI Observations (Read & Enrich)
+{% for obs in manifest.board_observations -%}
+- **[{{ obs.author }} | {{ obs.role }}]:** {{ obs.what_i_see }}
+  - **Use:** {{ obs.usable_elements | join('; ') }}
+{% if obs.avoid %}  - **Avoid:** {{ obs.avoid | join('; ') }}{% endif %}
+{% endfor %}
+> **Agent Handoff Rule:** If you inspect the pins or build UI and notice visual details missing above, append your own signed observation without erasing prior ones via `pin2brand observe <board_dir> --author "<your-model>" --saw "..." --use "..."` or MCP tool `append_visual_observation`.

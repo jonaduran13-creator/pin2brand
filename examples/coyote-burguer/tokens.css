@@ -5,17 +5,17 @@
   /* Color Tokens */
   --brand-bg-primary: #32292A;
   --brand-bg-primary-contrast: #F6F2EA;
-  --brand-bg-secondary: #CEB59B;
+  --brand-bg-secondary: #C3B4A5;
   --brand-bg-secondary-contrast: #141210;
   --brand-surface-card: #262320;
   --brand-surface-card-contrast: #F6F2EA;
 
   --brand-text-primary: #F6F2EA;
-  --brand-text-secondary: #CEB59B;
+  --brand-text-secondary: #C3B4A5;
 
-  --brand-accent-primary: #9B3821;
+  --brand-accent-primary: #9B3822;
   --brand-accent-primary-contrast: #FAF8F5;
-  --brand-accent-secondary: #5784C5;
+  --brand-accent-secondary: #5785C6;
   --brand-accent-secondary-contrast: #141210;
 
   --brand-semantic-warning: #D97706;
@@ -28,10 +28,23 @@
   --brand-font-mono: 'Space Mono', monospace;
 
   /* Geometry, Borders & Elevation */
-  --brand-radius-sm: 2px;
-  --brand-radius-md: 6px;
-  --brand-radius-lg: 10px;
+  --brand-radius-sm: 0px;
+  --brand-radius-md: 2px;
+  --brand-radius-lg: 6px;
   --brand-radius-pill: 9999px;
-  --brand-border: 2px solid #9B3821;
+  --brand-border: 2px solid #9B3822;
   --brand-shadow: 4px 4px 0px #14110F;
+
+  /* Real Extracted Visual Assets (from source pins) */
+  --brand-shape-language: angular;
+  --brand-grain-opacity: 0.28;
+
+  --brand-surface-url: url('assets/texture_surface.jpg');
+
+
+  --brand-grain-url: url('assets/texture_grain.png');
+
+
+  --brand-pattern-url: url('assets/pattern_motifs.svg');
+
 }

@@ -181,36 +181,82 @@
     }
     .tex-mineral {
       background-color: var(--brand-bg-secondary);
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(155, 55, 33, 0.24) 0%, transparent 55%),
-        radial-gradient(circle at 80% 70%, rgba(49, 41, 42, 0.35) 0%, transparent 60%);
+      background-image: var(--brand-surface-url, radial-gradient(circle at 20% 30%, rgba(155, 55, 33, 0.24) 0%, transparent 55%));
+      background-size: 160px 160px;
+      background-repeat: repeat;
     }
     .tex-blockprint {
       background-color: var(--brand-bg-primary);
-      background-image:
-        radial-gradient(var(--brand-accent-primary) 2.2px, transparent 2.2px),
-        radial-gradient(var(--brand-accent-secondary) 2px, var(--brand-bg-primary) 2px);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
+      background-image: var(--brand-pattern-url, radial-gradient(var(--brand-accent-primary) 2px, transparent 2px));
+      background-size: 160px 160px;
+      background-repeat: repeat;
     }
-    .tex-stripes {
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--brand-accent-primary),
-        var(--brand-accent-primary) 14px,
-        var(--brand-bg-secondary) 14px,
-        var(--brand-bg-secondary) 28px,
-        var(--brand-accent-secondary) 28px,
-        var(--brand-accent-secondary) 42px
-      );
+    .tex-grain-real {
+      background-color: var(--brand-accent-primary);
+      background-image: var(--brand-grain-url, none);
+      background-size: 180px 180px;
+      background-repeat: repeat;
     }
-    .tex-geometry {
+    .tex-motifs {
       background: var(--brand-bg-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
+      padding: 14px;
     }
+    .motif-svg-chip {
+      width: 64px;
+      height: 64px;
+      padding: 8px;
+      background: var(--brand-surface-card);
+      border: var(--brand-border);
+      border-radius: var(--brand-radius-md);
+      box-shadow: var(--brand-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .motif-svg-chip svg { width: 100%; height: 100%; display: block; }
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .ledger-card {
+      background: var(--brand-surface-card);
+      color: var(--brand-surface-card-contrast);
+      border: var(--brand-border);
+      border-radius: var(--brand-radius-md);
+      box-shadow: var(--brand-shadow);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pin-obs-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: var(--brand-bg-primary);
+      border-left: 3px solid var(--brand-accent-primary);
+      border-radius: var(--brand-radius-sm);
+      font-size: 0.78rem;
+    }
+    {% if manifest.visual_assets.grain_file %}
+    body:not(.generic-saas-mode)::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background-image: var(--brand-grain-url);
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      opacity: var(--brand-grain-opacity, 0.14);
+      mix-blend-mode: overlay;
+    }
+    {% endif %}
     .geo-chip {
       padding: 12px 16px;
       background: var(--brand-accent-primary);
@@ -614,43 +660,55 @@
       <div class="texture-grid">
         <div class="texture-card">
           <div class="texture-preview tex-mineral">
-            <span class="pill">Superficie & Materialidad</span>
+            <span class="pill">Textura Real Tileable</span>
           </div>
           <div class="texture-body">
-            <h3>Grano Mineral & Textura Orgánica</h3>
-            <p>{{ manifest.frontend_ui_rules.texture_and_effects[0] if manifest.frontend_ui_rules.texture_and_effects else "Superficie táctil con grano analógico y contraste cálido." }}</p>
+            <h3>Superficie Extraída ({{ manifest.visual_assets.textures[0].file if manifest.visual_assets.textures else 'CSS fallback' }})</h3>
+            <p>
+              {% if manifest.visual_assets.textures %}
+              Recorte 256×256 del <strong>Pin #{{ manifest.visual_assets.textures[0].source_pin_index }}</strong> con mezcla cosenoidal sin costuras (grano Laplaciano={{ manifest.visual_assets.textures[0].grain_score }}).
+              {% else %}
+              {{ manifest.frontend_ui_rules.texture_and_effects[0] if manifest.frontend_ui_rules.texture_and_effects else "Superficie táctil." }}
+              {% endif %}
+            </p>
+          </div>
+        </div>
+
+        <div class="texture-card">
+          <div class="texture-preview tex-grain-real">
+            <span class="pill">Grano Físico de Paso Alto</span>
+          </div>
+          <div class="texture-body">
+            <h3>Capa de Grano Real ({{ manifest.visual_assets.grain_file or 'none' }})</h3>
+            <p>Micro-rugosidad real aislada por filtro paso-alto y aplicada sobre esta misma página (<code>opacity: {{ manifest.visual_assets.grain_opacity }}</code>, <code>mix-blend-mode: overlay</code>).</p>
           </div>
         </div>
 
         <div class="texture-card">
           <div class="texture-preview tex-blockprint">
-            <span class="pill pill-accent">Patrón Gráfico / Motif</span>
+            <span class="pill pill-accent">Patrón SVG de Siluetas Reales</span>
           </div>
           <div class="texture-body">
-            <h3>Trama y Motivos Gráficos del Tablero</h3>
-            <p>{{ manifest.frontend_ui_rules.texture_and_effects[1] if manifest.frontend_ui_rules.texture_and_effects | length > 1 else "Contraste de pigmentos y motivos gráficos repetibles extraídos de los pines." }}</p>
+            <h3>Patrón Repetible ({{ manifest.visual_assets.pattern_file or 'sin patrón' }})</h3>
+            <p>Tapiz SVG generado directamente con las siluetas segmentadas de tus pines en espacio CIELAB.</p>
           </div>
         </div>
 
         <div class="texture-card">
-          <div class="texture-preview tex-stripes">
-            <span class="pill">Ritmo Cromático & Empaque</span>
+          <div class="texture-preview tex-motifs">
+            {% if manifest.visual_assets.motifs %}
+              {% for m in manifest.visual_assets.motifs[:3] %}
+              <div class="motif-svg-chip" title="Pin #{{ m.source_pin_index }} | angularity={{ m.angularity }} | fill={{ m.fill_hex }}">
+                <svg viewBox="0 0 100 100"><path d="{{ m.svg_path }}" fill="{{ m.fill_hex }}" /></svg>
+              </div>
+              {% endfor %}
+            {% else %}
+              <div class="geo-chip" style="border-radius: var(--brand-radius-md);">r={{ manifest.frontend_ui_rules.border_radius_tokens.md }}</div>
+            {% endif %}
           </div>
           <div class="texture-body">
-            <h3>Contraste {{ manifest.color_system.accent_primary.hex }} / {{ manifest.color_system.accent_secondary.hex }} / {{ manifest.color_system.background_secondary.hex }}</h3>
-            <p>{{ manifest.color_system.color_harmony_notes }}</p>
-          </div>
-        </div>
-
-        <div class="texture-card">
-          <div class="texture-preview tex-geometry">
-            <div class="geo-chip" style="border-radius: var(--brand-radius-sm);">r={{ manifest.frontend_ui_rules.border_radius_tokens.sm }}</div>
-            <div class="geo-chip" style="border-radius: var(--brand-radius-md); background:var(--brand-accent-secondary); color:var(--brand-accent-secondary-contrast);">r={{ manifest.frontend_ui_rules.border_radius_tokens.md }}</div>
-            <div class="geo-chip" style="border-radius: var(--brand-radius-pill);">PILL</div>
-          </div>
-          <div class="texture-body">
-            <h3>Anatomía de Bordes y Sombras</h3>
-            <p>Borde: <code>{{ manifest.frontend_ui_rules.border_style }}</code><br/>Sombra: <code>{{ manifest.frontend_ui_rules.shadow_style }}</code></p>
+            <h3>Formas Trazadas → Lenguaje: <code>{{ manifest.visual_assets.shape_language }}</code></h3>
+            <p>Angularidad media: <code>{{ manifest.visual_assets.angularity }}</code> → gobierna radios (<code>{{ manifest.frontend_ui_rules.border_radius_tokens.sm }}/{{ manifest.frontend_ui_rules.border_radius_tokens.md }}/{{ manifest.frontend_ui_rules.border_radius_tokens.lg }}</code>), borde <code>{{ manifest.frontend_ui_rules.border_style }}</code> y sombra <code>{{ manifest.frontend_ui_rules.shadow_style }}</code>.</p>
           </div>
         </div>
       </div>
@@ -716,10 +774,57 @@
               {% endfor %}
             </div>
             <p style="margin:0; font-size:0.82rem; color:var(--brand-text-secondary);">{{ rp.why_it_matters }}</p>
+            {% for obs in rp.ai_observations %}
+            <div class="pin-obs-box">
+              <strong style="font-family:var(--brand-font-mono); font-size:0.7rem;">🤖 {{ obs.author }} ({{ obs.role }})</strong>
+              <p style="margin:4px 0;">{{ obs.what_i_see }}</p>
+              {% if obs.usable_elements %}
+              <div style="color:var(--brand-text-secondary);"><strong>Usar:</strong> {{ obs.usable_elements | join(' • ') }}</div>
+              {% endif %}
+            </div>
+            {% endfor %}
             <a href="{{ rp.source_url }}" target="_blank" rel="noreferrer" style="margin-top:auto; font-family:var(--brand-font-mono); font-size:0.74rem; color:var(--brand-accent-secondary); text-decoration:none;">Ver Pin Original en Pinterest →</a>
           </div>
         </article>
         {% endfor %}
+      </div>
+
+      <!-- COLLABORATIVE AI VISUAL LEDGER (BOARD-LEVEL) -->
+      <div style="margin-top:34px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="font-family:var(--brand-font-heading); font-size:1.45rem; margin:0;">Diario Visual Colaborativo Multi-IA (AI Visual Ledger)</h3>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--brand-text-secondary);">Observaciones acumulativas firmadas por cada modelo que ha inspeccionado el tablero. Futuros agentes leen esto y agregan nuevos hallazgos con <code>pin2brand observe</code> o MCP <code>append_visual_observation</code>.</p>
+          </div>
+          <span class="pill pill-accent">{{ manifest.board_observations | length }} Entradas Globales</span>
+        </div>
+
+        <div class="ledger-grid">
+          {% for obs in manifest.board_observations %}
+          <article class="ledger-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="pill">{{ obs.author }}</span>
+              <span style="font-family:var(--brand-font-mono); font-size:0.72rem; color:var(--brand-text-secondary);">{{ obs.role }} • {{ obs.timestamp[:10] }}</span>
+            </div>
+            <p style="margin:0; font-size:0.9rem;">{{ obs.what_i_see }}</p>
+            {% if obs.usable_elements %}
+            <div style="font-size:0.82rem;">
+              <strong>Qué debe usarse:</strong>
+              <ul style="margin:4px 0 0; padding-left:18px;">
+                {% for u in obs.usable_elements %}
+                <li>{{ u }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+            {% if obs.avoid %}
+            <div style="font-size:0.8rem; color:var(--brand-text-secondary);">
+              <strong>Evitar:</strong> {{ obs.avoid | join(' • ') }}
+            </div>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
       </div>
     </section>
 

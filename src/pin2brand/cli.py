@@ -13,6 +13,7 @@ from rich.table import Table
 
 from .exporter import run_pin2brand_pipeline
 from .scraper import BoardAccessError
+from .synthesizer import append_observation_to_board
 
 app = typer.Typer(
     name="pin2brand",
@@ -119,6 +120,38 @@ def analyze(
     for key, path in artifacts.items():
         art_table.add_row(key, str(path.resolve()))
     console.print(art_table)
+
+
+@app.command()
+def observe(
+    board_dir: Path = typer.Argument(..., help="Path to an existing Pin2Brand output folder (containing visual-identity.json)"),
+    author: str = typer.Option(..., "--author", "-a", help="Model or agent name signing this observation"),
+    saw: str = typer.Option(..., "--saw", "-s", help="Concrete description of what you observed in the pin or board"),
+    use: list[str] = typer.Option([], "--use", "-u", help="Repeatable: visual element that SHOULD be used"),
+    avoid: list[str] = typer.Option([], "--avoid", help="Repeatable: visual pitfall to avoid"),
+    role: str = typer.Option("art-direction", "--role", "-r", help="Lens: art-direction | texture-craft | ui-engineering | color-math"),
+    pin: Optional[int] = typer.Option(None, "--pin", "-p", min=1, help="1-based pin index (omit to annotate the whole board)"),
+) -> None:
+    """Append a signed AI visual observation to a pin or board and re-sync all exported agent files."""
+    try:
+        manifest, _artifacts = append_observation_to_board(
+            board_dir=board_dir,
+            author=author,
+            what_i_see=saw,
+            usable_elements=use,
+            avoid=avoid,
+            role=role,
+            pin_index=pin,
+        )
+    except Exception as exc:
+        console.print(f"[bold red]Observe Error:[/bold red] {exc}")
+        raise typer.Exit(code=1)
+
+    target_label = f"Pin #{pin}" if pin is not None else f"Board '{manifest.project_name}'"
+    console.print(
+        f"[bold green]Observation recorded![/bold green] Author: [cyan]{author}[/cyan] -> {target_label}\n"
+        f"Synced visual-identity.json, AGENTS.md, SKILL.md, DESIGN_SYSTEM.md & brand-preview.html."
+    )
 
 
 if __name__ == "__main__":

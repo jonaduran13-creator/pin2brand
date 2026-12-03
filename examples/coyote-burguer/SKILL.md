@@ -10,7 +10,7 @@ Use this skill whenever building UI screens, brand assets, or image prompts for 
 ## Step 1: Wire Design Tokens First
 1. Import `tokens.css` (or merge `tailwind.theme.json` / `tokens.w3c.json`) into the project stylesheet before writing components.
 2. Inject the Google Fonts stylesheet into the document `<head>`:
-   `https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Bebas+Neue:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;600;700;800&display=swap`
+   `https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap`
 
 ## Step 2: Apply Archetype & Component Geometry
 - **Archetype:** Artisanal Desert Folk & Handcrafted Street-Food Identity

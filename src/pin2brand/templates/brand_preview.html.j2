@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -609,7 +609,7 @@
       <div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <span class="pill pill-accent">Pin2Brand Visual Compiler</span>
-          <span class="pill">{{ manifest.reference_pins | length }} Pines Analizados</span>
+          <span class="pill">{{ manifest.reference_pins | length }} Analyzed Pins</span>
         </div>
         <h1 class="hero-h1">{{ manifest.project_name }}</h1>
         <p style="font-size:1.02rem;">{{ manifest.brand_essence_summary }}</p>
@@ -622,27 +622,27 @@
 
         <div class="extraction-badges">
           <div class="stat-box">
-            <small>1. Ciencia de Color</small>
+            <small>1. Color Science</small>
             <strong>CIELAB + ΔE00</strong>
           </div>
           <div class="stat-box">
-            <small>2. Física de Superficie</small>
-            <strong>Grano Laplaciano 2D</strong>
+            <small>2. Surface Physics</small>
+            <strong>2D Laplacian Grain</strong>
           </div>
           <div class="stat-box">
-            <small>3. Tipografía & UI</small>
+            <small>3. Typography & UI</small>
             <strong>{{ manifest.typography.display_heading.family_recommended }}</strong>
           </div>
           <div class="stat-box">
-            <small>4. Kits Multi-Agente</small>
-            <strong>9 Formatos Listos</strong>
+            <small>4. Multi-Agent Kits</small>
+            <strong>9 Formats Ready</strong>
           </div>
         </div>
       </div>
       <div>
         <canvas id="hero-pin-canvas" width="360" height="293" style="width:100%; border-radius: var(--brand-radius-md); border: var(--brand-border); box-shadow: var(--brand-shadow); display:block;"></canvas>
         <div style="margin-top:8px; font-family:var(--brand-font-mono); font-size:0.74rem; color:var(--brand-text-secondary); text-align:center;">
-          Referencia Líder #1 + Textura y Paleta Extraídas del Tablero
+          Lead Reference #1 + Extracted Board Texture & Palette
         </div>
       </div>
     </section>
@@ -651,8 +651,8 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">1. Lenguaje Visual, Texturas, Patrones y Geometría</h2>
-          <p class="section-subtitle">Lo que Pin2Brand deduce más allá del color: materialidad física, patrones gráficos, bordes, sombras y reglas de componentes.</p>
+          <h2 class="section-title">1. Visual Language, Real Textures, Patterns & Geometry</h2>
+          <p class="section-subtitle">Extracted directly from pin pixels: seamless surfaces, high-pass grain, traced SVG silhouettes, borders, shadows, and UI rules.</p>
         </div>
         <span class="pill">Materiality & Design Grammar</span>
       </div>
@@ -660,13 +660,13 @@
       <div class="texture-grid">
         <div class="texture-card">
           <div class="texture-preview tex-mineral">
-            <span class="pill">Textura Real Tileable</span>
+            <span class="pill">Real Seamless Tile</span>
           </div>
           <div class="texture-body">
-            <h3>Superficie Extraída ({{ manifest.visual_assets.textures[0].file if manifest.visual_assets.textures else 'CSS fallback' }})</h3>
+            <h3>Extracted Surface ({{ manifest.visual_assets.textures[0].file if manifest.visual_assets.textures else 'CSS fallback' }})</h3>
             <p>
               {% if manifest.visual_assets.textures %}
-              Recorte 256×256 del <strong>Pin #{{ manifest.visual_assets.textures[0].source_pin_index }}</strong> con mezcla cosenoidal sin costuras (grano Laplaciano={{ manifest.visual_assets.textures[0].grain_score }}).
+              256×256 seamless crop from <strong>Pin #{{ manifest.visual_assets.textures[0].source_pin_index }}</strong> using separable 1D cosine-squared wrap (Laplacian grain={{ manifest.visual_assets.textures[0].grain_score }}).
               {% else %}
               {{ manifest.frontend_ui_rules.texture_and_effects[0] if manifest.frontend_ui_rules.texture_and_effects else "Superficie táctil." }}
               {% endif %}
@@ -676,21 +676,21 @@
 
         <div class="texture-card">
           <div class="texture-preview tex-grain-real">
-            <span class="pill">Grano Físico de Paso Alto</span>
+            <span class="pill">High-Pass Physical Grain</span>
           </div>
           <div class="texture-body">
-            <h3>Capa de Grano Real ({{ manifest.visual_assets.grain_file or 'none' }})</h3>
-            <p>Micro-rugosidad real aislada por filtro paso-alto y aplicada sobre esta misma página (<code>opacity: {{ manifest.visual_assets.grain_opacity }}</code>, <code>mix-blend-mode: overlay</code>).</p>
+            <h3>Real Grain Overlay ({{ manifest.visual_assets.grain_file or 'none' }})</h3>
+            <p>Real micro-grain isolated via high-pass filter and applied live across this page (<code>opacity: {{ manifest.visual_assets.grain_opacity }}</code>, <code>mix-blend-mode: overlay</code>).</p>
           </div>
         </div>
 
         <div class="texture-card">
           <div class="texture-preview tex-blockprint">
-            <span class="pill pill-accent">Patrón SVG de Siluetas Reales</span>
+            <span class="pill pill-accent">Traced SVG Silhouette Pattern</span>
           </div>
           <div class="texture-body">
-            <h3>Patrón Repetible ({{ manifest.visual_assets.pattern_file or 'sin patrón' }})</h3>
-            <p>Tapiz SVG generado directamente con las siluetas segmentadas de tus pines en espacio CIELAB.</p>
+            <h3>Repeatable Pattern ({{ manifest.visual_assets.pattern_file or 'no pattern' }})</h3>
+            <p>Seamless SVG wallpaper composed directly from silhouettes segmented in CIELAB space.</p>
           </div>
         </div>
 
@@ -707,35 +707,35 @@
             {% endif %}
           </div>
           <div class="texture-body">
-            <h3>Formas Trazadas → Lenguaje: <code>{{ manifest.visual_assets.shape_language }}</code></h3>
-            <p>Angularidad media: <code>{{ manifest.visual_assets.angularity }}</code> → gobierna radios (<code>{{ manifest.frontend_ui_rules.border_radius_tokens.sm }}/{{ manifest.frontend_ui_rules.border_radius_tokens.md }}/{{ manifest.frontend_ui_rules.border_radius_tokens.lg }}</code>), borde <code>{{ manifest.frontend_ui_rules.border_style }}</code> y sombra <code>{{ manifest.frontend_ui_rules.shadow_style }}</code>.</p>
+            <h3>Traced Shapes → Language: <code>{{ manifest.visual_assets.shape_language }}</code></h3>
+            <p>Mean angularity: <code>{{ manifest.visual_assets.angularity }}</code> → governs radii (<code>{{ manifest.frontend_ui_rules.border_radius_tokens.sm }}/{{ manifest.frontend_ui_rules.border_radius_tokens.md }}/{{ manifest.frontend_ui_rules.border_radius_tokens.lg }}</code>), border <code>{{ manifest.frontend_ui_rules.border_style }}</code> and shadow <code>{{ manifest.frontend_ui_rules.shadow_style }}</code>.</p>
           </div>
         </div>
       </div>
 
       <div class="rules-two-col">
         <div class="ui-card">
-          <span class="pill pill-accent">Gramática de Componentes UI</span>
-          <h3 style="font-family:var(--brand-font-heading); font-size:1.35rem; margin:12px 0 10px;">Cómo deben construir la interfaz los Agentes</h3>
+          <span class="pill pill-accent">UI Component Grammar</span>
+          <h3 style="font-family:var(--brand-font-heading); font-size:1.35rem; margin:12px 0 10px;">How Coding Agents Should Build the UI</h3>
           <ul style="padding-left:18px; margin:0; display:flex; flex-direction:column; gap:8px; font-size:0.9rem;">
-            <li><strong>Botones (CTAs):</strong> {{ manifest.frontend_ui_rules.component_guidelines.buttons }}</li>
-            <li><strong>Cards y Contenedores:</strong> {{ manifest.frontend_ui_rules.component_guidelines.cards }}</li>
-            <li><strong>Navegación:</strong> {{ manifest.frontend_ui_rules.component_guidelines.navigation }}</li>
+            <li><strong>Buttons (CTAs):</strong> {{ manifest.frontend_ui_rules.component_guidelines.buttons }}</li>
+            <li><strong>Cards & Containers:</strong> {{ manifest.frontend_ui_rules.component_guidelines.cards }}</li>
+            <li><strong>Navigation:</strong> {{ manifest.frontend_ui_rules.component_guidelines.navigation }}</li>
             <li><strong>Hero Section:</strong> {{ manifest.frontend_ui_rules.component_guidelines.hero_section }}</li>
-            <li><strong>Badges y Sellos:</strong> {{ manifest.frontend_ui_rules.component_guidelines.badges }}</li>
+            <li><strong>Badges & Stamps:</strong> {{ manifest.frontend_ui_rules.component_guidelines.badges }}</li>
             <li><strong>Layout Grid:</strong> {{ manifest.frontend_ui_rules.layout_grid_style }}</li>
           </ul>
         </div>
 
         <div class="ui-card">
-          <span class="pill" style="background:var(--brand-semantic-warning); color:#141210;">PROHIBIDO (Anti-Patterns)</span>
-          <h3 style="font-family:var(--brand-font-heading); font-size:1.35rem; margin:12px 0 10px;">Lo que Pin2Brand le prohíbe hacer a la IA</h3>
+          <span class="pill" style="background:var(--brand-semantic-warning); color:#141210;">FORBIDDEN (Anti-Patterns)</span>
+          <h3 style="font-family:var(--brand-font-heading); font-size:1.35rem; margin:12px 0 10px;">Hard Guardrails Against Generic AI Output</h3>
           <ul style="padding-left:18px; margin:0; display:flex; flex-direction:column; gap:8px; font-size:0.9rem;">
             {% for anti in manifest.frontend_ui_rules.anti_patterns %}
-            <li><strong>NUNCA:</strong> {{ anti }}</li>
+            <li><strong>NEVER:</strong> {{ anti }}</li>
             {% endfor %}
             {% for fc in manifest.color_system.forbidden_colors %}
-            <li><strong>Color Prohibido:</strong> {{ fc }}</li>
+            <li><strong>Forbidden Color:</strong> {{ fc }}</li>
             {% endfor %}
           </ul>
         </div>
@@ -746,8 +746,8 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">2. Radiografía Individual Pin por Pin (#1 a #{{ manifest.reference_pins | length }})</h2>
-          <p class="section-subtitle">Cada pin aporta motivos gráficos, texturas de superficie y micro-paletas específicas al sistema visual.</p>
+          <h2 class="section-title">2. Pin-by-Pin Visual Autopsy (#1 to #{{ manifest.reference_pins | length }})</h2>
+          <p class="section-subtitle">Each pin contributes motifs, surface textures, micro-palettes, and cumulative AI observations.</p>
         </div>
         <span class="pill">Per-Pin Visual Decomposition</span>
       </div>
@@ -761,7 +761,7 @@
           </div>
           <div class="pin-swatches">
             {% for hx in rp.dominant_hex_colors %}
-            <div class="pin-swatch-item" style="background:{{ hx }};" onclick="copyText('{{ hx }}')" title="Click para copiar {{ hx }}">
+            <div class="pin-swatch-item" style="background:{{ hx }};" onclick="copyText('{{ hx }}')" title="Click to copy {{ hx }}">
               {{ hx }}
             </div>
             {% endfor %}
@@ -779,11 +779,11 @@
               <strong style="font-family:var(--brand-font-mono); font-size:0.7rem;">🤖 {{ obs.author }} ({{ obs.role }})</strong>
               <p style="margin:4px 0;">{{ obs.what_i_see }}</p>
               {% if obs.usable_elements %}
-              <div style="color:var(--brand-text-secondary);"><strong>Usar:</strong> {{ obs.usable_elements | join(' • ') }}</div>
+              <div style="color:var(--brand-text-secondary);"><strong>Use:</strong> {{ obs.usable_elements | join(' • ') }}</div>
               {% endif %}
             </div>
             {% endfor %}
-            <a href="{{ rp.source_url }}" target="_blank" rel="noreferrer" style="margin-top:auto; font-family:var(--brand-font-mono); font-size:0.74rem; color:var(--brand-accent-secondary); text-decoration:none;">Ver Pin Original en Pinterest →</a>
+            <a href="{{ rp.source_url }}" target="_blank" rel="noreferrer" style="margin-top:auto; font-family:var(--brand-font-mono); font-size:0.74rem; color:var(--brand-accent-secondary); text-decoration:none;">Open Original Pin on Pinterest →</a>
           </div>
         </article>
         {% endfor %}
@@ -793,10 +793,10 @@
       <div style="margin-top:34px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <h3 style="font-family:var(--brand-font-heading); font-size:1.45rem; margin:0;">Diario Visual Colaborativo Multi-IA (AI Visual Ledger)</h3>
-            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--brand-text-secondary);">Observaciones acumulativas firmadas por cada modelo que ha inspeccionado el tablero. Futuros agentes leen esto y agregan nuevos hallazgos con <code>pin2brand observe</code> o MCP <code>append_visual_observation</code>.</p>
+            <h3 style="font-family:var(--brand-font-heading); font-size:1.45rem; margin:0;">Collaborative Multi-AI Visual Ledger</h3>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--brand-text-secondary);">Append-only signed observations from every AI model that inspected this board. Downstream agents read and enrich via <code>pin2brand observe</code> or MCP <code>append_visual_observation</code>.</p>
           </div>
-          <span class="pill pill-accent">{{ manifest.board_observations | length }} Entradas Globales</span>
+          <span class="pill pill-accent">{{ manifest.board_observations | length }} Board Entries</span>
         </div>
 
         <div class="ledger-grid">
@@ -809,7 +809,7 @@
             <p style="margin:0; font-size:0.9rem;">{{ obs.what_i_see }}</p>
             {% if obs.usable_elements %}
             <div style="font-size:0.82rem;">
-              <strong>Qué debe usarse:</strong>
+              <strong>Usable Elements:</strong>
               <ul style="margin:4px 0 0; padding-left:18px;">
                 {% for u in obs.usable_elements %}
                 <li>{{ u }}</li>
@@ -819,7 +819,7 @@
             {% endif %}
             {% if obs.avoid %}
             <div style="font-size:0.8rem; color:var(--brand-text-secondary);">
-              <strong>Evitar:</strong> {{ obs.avoid | join(' • ') }}
+              <strong>Avoid:</strong> {{ obs.avoid | join(' • ') }}
             </div>
             {% endif %}
           </article>
@@ -832,17 +832,17 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">3. Simulador Multi-Versión: 4 Formas de Aplicar la Identidad</h2>
-          <p class="section-subtitle">Explora cómo se traduce el lenguaje visual del tablero en Web Front-End, App Móvil, Branding/Empaque y Comparativa contra IA Genérica.</p>
+          <h2 class="section-title">3. Multi-Version Simulator: 4 Ways to Apply This Identity</h2>
+          <p class="section-subtitle">Preview how the extracted visual language translates to Web UI, Mobile App, Print/Packaging, and Generic AI comparison.</p>
         </div>
         <span class="pill pill-accent">Interactive Live Previews</span>
       </div>
 
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchSimTab('web', this)">Versión A: Web Landing & Menú</button>
-        <button class="tab-btn" onclick="switchSimTab('mobile', this)">Versión B: App Móvil & Tarjeta de Sellos</button>
-        <button class="tab-btn" onclick="switchSimTab('branding', this)">Versión C: Poster, Packaging & Ticket</button>
-        <button class="tab-btn" onclick="switchSimTab('compare', this)">Versión D: Sin Pin2Brand vs Con Pin2Brand</button>
+        <button class="tab-btn active" onclick="switchSimTab('web', this)">View A: Web Storefront</button>
+        <button class="tab-btn" onclick="switchSimTab('mobile', this)">View B: Mobile App & Stamp Card</button>
+        <button class="tab-btn" onclick="switchSimTab('branding', this)">View C: Poster & Receipt</button>
+        <button class="tab-btn" onclick="switchSimTab('compare', this)">View D: Without vs With Pin2Brand</button>
       </div>
 
       <!-- SIM PANEL A: WEB LANDING & MENU -->
@@ -935,15 +935,15 @@
           </div>
 
           <div class="ui-card">
-            <span class="pill pill-accent">Por qué funciona en Producto Digital</span>
-            <h3 style="font-family:var(--brand-font-heading); font-size:1.45rem; margin:12px 0 10px;">Traducción de Pinterest a Componentes de App</h3>
+            <span class="pill pill-accent">Why This Works in Digital Products</span>
+            <h3 style="font-family:var(--brand-font-heading); font-size:1.45rem; margin:12px 0 10px;">Translating Moodboard Signals to App UI</h3>
             <p style="font-size:0.92rem; color:var(--brand-text-secondary);">
-              Un agente de código que lee el <code>visual-identity.json</code> y el <code>cursor-visual-identity.mdc</code> sabe que esta app:
+              A coding agent reading <code>visual-identity.json</code> and <code>cursor-visual-identity.mdc</code> knows this app should:
             </p>
             <ul style="font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
-              <li>Usa el contraste entre <strong>{{ manifest.color_system.background_primary.hex }}</strong> y <strong>{{ manifest.color_system.background_secondary.hex }}</strong> para separar tarjetas de fidelidad del ticket de compra.</li>
-              <li>Toma el motivo del <strong>Pin {{ sim.motif_pin }}</strong> ({{ sim.motif_tags }}) para los sellos de lealtad en <strong>{{ manifest.color_system.accent_primary.hex }}</strong>.</li>
-              <li>Reserva <strong>{{ manifest.color_system.accent_secondary.hex }}</strong> para badges de estado (<code>{{ sim.order_id }}</code>).</li>
+              <li>Use the contrast between <strong>{{ manifest.color_system.background_primary.hex }}</strong> y <strong>{{ manifest.color_system.background_secondary.hex }}</strong> to separate loyalty cards from checkout tickets.</li>
+              <li>Translate motifs from <strong>Pin {{ sim.motif_pin }}</strong> ({{ sim.motif_tags }}) into stamp badges in <strong>{{ manifest.color_system.accent_primary.hex }}</strong>.</li>
+              <li>Reserve <strong>{{ manifest.color_system.accent_secondary.hex }}</strong> for status badges (<code>{{ sim.order_id }}</code>).</li>
             </ul>
           </div>
         </div>
@@ -953,14 +953,14 @@
       <div class="sim-panel" id="sim-branding">
         <div class="branding-grid">
           <div class="poster-card">
-            <span class="pill">SERIGRAFÍA / POSTER DE MARCA</span>
+            <span class="pill">SCREENPRINT / BRAND POSTER</span>
             <div style="font-size:4.2rem; margin:14px 0 4px;">★</div>
             <h3 style="font-family:var(--brand-font-display); font-size:2.4rem; margin:6px 0; text-transform:uppercase;">{{ manifest.project_name }}</h3>
             <p style="font-family:var(--brand-font-mono); font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;">
               {{ sim.poster_tagline }}
             </p>
             <div style="margin-top:18px; padding-top:14px; border-top:2px solid currentColor; font-family:var(--brand-font-mono); font-size:0.75rem;">
-              PALETA: {{ manifest.color_system.background_primary.hex }} • {{ manifest.color_system.accent_primary.hex }} • {{ manifest.color_system.accent_secondary.hex }} • {{ manifest.color_system.background_secondary.hex }}
+              PALETTE: {{ manifest.color_system.background_primary.hex }} • {{ manifest.color_system.accent_primary.hex }} • {{ manifest.color_system.accent_secondary.hex }} • {{ manifest.color_system.background_secondary.hex }}
             </div>
           </div>
 
@@ -970,15 +970,15 @@
               <span style="font-size:0.76rem;">{{ sim.ticket_sub }}</span>
             </div>
             <div style="font-size:0.82rem; display:flex; flex-direction:column; gap:6px;">
-              <div>ARQUETIPO: {{ manifest.frontend_ui_rules.aesthetic_archetype }}</div>
+              <div>ARCHETYPE: {{ manifest.frontend_ui_rules.aesthetic_archetype }}</div>
               <div>DISPLAY FONT: {{ manifest.typography.display_heading.family_recommended }}</div>
               <div>HEADING FONT: {{ manifest.typography.section_heading.family_recommended }}</div>
               <div>MONO FONT: {{ manifest.typography.monospace_accent.family_recommended }}</div>
-              <div>BORDE: {{ manifest.frontend_ui_rules.border_style }}</div>
-              <div>SOMBRA: {{ manifest.frontend_ui_rules.shadow_style }}</div>
+              <div>BORDER: {{ manifest.frontend_ui_rules.border_style }}</div>
+              <div>SHADOW: {{ manifest.frontend_ui_rules.shadow_style }}</div>
             </div>
             <div style="margin-top:16px; padding-top:12px; border-top:2px dashed currentColor; text-align:center; font-weight:700;">
-              AUTENTICADO POR PIN2BRAND CIELAB
+              VERIFIED BY PIN2BRAND CIELAB
             </div>
           </div>
         </div>
@@ -988,19 +988,19 @@
       <div class="sim-panel" id="sim-compare">
         <div class="split-compare">
           <div class="generic-box">
-            <span style="background:#EEF2FF; color:#4338CA; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:600;">❌ SIN PIN2BRAND (Output Típico de IA)</span>
+            <span style="background:#EEF2FF; color:#4338CA; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:600;">❌ WITHOUT PIN2BRAND (Default AI Output)</span>
             <h3 style="font-size:1.6rem; margin:14px 0 8px; color:#0F172A;">Welcome to {{ manifest.project_name }}</h3>
             <p style="color:#64748B; font-size:0.92rem; margin:0 0 18px;">
-              Cuando le pides una web a un agente sin identidad visual, usa fondo blanco `#F8FAFC`, fuente Inter, bordes grises suaves y el clásico botón morado/indigo de SaaS corporativo.
+              Cuando le pides una web a un agente sin identidad visual, usa fondo blanco `#F8FAFC`, fuente Inter, bordes grises suaves and clásico botón morado/indigo de SaaS corporativo.
             </p>
             <button class="generic-btn">Get Started →</button>
           </div>
 
           <div class="ui-card">
-            <span class="pill pill-accent">✅ CON PIN2BRAND (Identidad Extraída de tu Tablero)</span>
+            <span class="pill pill-accent">✅ WITH PIN2BRAND (Extracted Board Identity)</span>
             <h3 style="font-family:var(--brand-font-display); font-size:1.75rem; margin:14px 0 8px; text-transform:uppercase;">{{ manifest.project_name }}</h3>
             <p style="color:var(--brand-text-secondary); font-size:0.92rem; margin:0 0 18px;">
-              El agente aplica tu paleta CIELAB real (<code>{{ manifest.color_system.background_primary.hex }}</code>, <code>{{ manifest.color_system.accent_primary.hex }}</code>, <code>{{ manifest.color_system.accent_secondary.hex }}</code>), tipografía <strong>{{ manifest.typography.display_heading.family_recommended }}</strong>, bordes de grabado y sombras duras.
+              The agent enforces your real CIELAB palette (<code>{{ manifest.color_system.background_primary.hex }}</code>, <code>{{ manifest.color_system.accent_primary.hex }}</code>, <code>{{ manifest.color_system.accent_secondary.hex }}</code>), typography <strong>{{ manifest.typography.display_heading.family_recommended }}</strong>, extracted border geometry, and hard print shadows.
             </p>
             <button class="btn">{{ sim.item_cta }} →</button>
           </div>
@@ -1012,8 +1012,8 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">4. Sistema de Color CIELAB (WCAG AA) y Jerarquía Tipográfica</h2>
-          <p class="section-subtitle">Haz clic en cualquier código HEX para copiarlo o usa el selector de color para ajustar el token en vivo.</p>
+          <h2 class="section-title">4. CIELAB Color System (WCAG AA) & Live Token Tuning</h2>
+          <p class="section-subtitle">Click any HEX badge to copy or use the color picker to live-tune tokens and re-export JSON.</p>
         </div>
         <span class="pill">9 Semantic Color Tokens + 4 Font Tiers</span>
       </div>
@@ -1023,12 +1023,12 @@
         <div class="swatch-card">
           <div class="swatch-color" id="swatch-bg-{{ json_key }}" style="background: {{ tok.hex }};">
             <span class="swatch-hex" id="swatch-hex-{{ json_key }}" onclick="copyText(document.getElementById('swatch-hex-{{ json_key }}').textContent)">{{ tok.hex }}</span>
-            <input type="color" class="color-picker-input" value="{{ tok.hex }}" title="Ajustar {{ label }}" oninput="updateColorToken('{{ css_var }}', '{{ json_key }}', this.value)" />
+            <input type="color" class="color-picker-input" value="{{ tok.hex }}" title="Tune {{ label }}" oninput="updateColorToken('{{ css_var }}', '{{ json_key }}', this.value)" />
           </div>
           <div class="swatch-meta">
             <strong>{{ label }} — {{ tok.name }}</strong>
             <span style="color: var(--brand-text-secondary); display:block; margin-bottom:4px;">{{ tok.role }}</span>
-            <code style="font-size:0.72rem;">Tinta contraste: {{ tok.contrast_text_hex }}</code>
+            <code style="font-size:0.72rem;">Contrast ink: {{ tok.contrast_text_hex }}</code>
           </div>
         </div>
         {% endfor %}
@@ -1039,8 +1039,8 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">5. Las 9 Versiones del Kit para Agentes, Figma e IAs Generativas</h2>
-          <p class="section-subtitle">Selecciona cualquier archivo generado del tablero para inspeccionarlo, copiarlo al portapapeles o descargarlo.</p>
+          <h2 class="section-title">5. All 9 Multi-Agent, Figma & Generative AI Artifacts</h2>
+          <p class="section-subtitle">Inspect, copy, or download any generated artifact directly from this browser studio.</p>
         </div>
         <span class="pill pill-accent">Multi-Agent Payload Inspector</span>
       </div>
@@ -1059,10 +1059,10 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <span style="font-family:var(--brand-font-mono); font-size:0.82rem; color:#C4B6A6;" id="current-payload-label">Archivo activo: visual-identity.json</span>
+          <span style="font-family:var(--brand-font-mono); font-size:0.82rem; color:#C4B6A6;" id="current-payload-label">Active file: visual-identity.json</span>
           <div style="display:flex; gap:10px;">
-            <button class="btn" onclick="copyCurrentPayload()">Copiar Contenido</button>
-            <button class="btn btn-secondary" onclick="downloadCurrentPayload()">Descargar Archivo</button>
+            <button class="btn" onclick="copyCurrentPayload()">Copy Content</button>
+            <button class="btn btn-secondary" onclick="downloadCurrentPayload()">Download File</button>
           </div>
         </div>
 
@@ -1074,8 +1074,8 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">6. Contact Sheet Matemático del Tablero</h2>
-          <p class="section-subtitle">Mosaico de referencia visual con numeración cruzada (#1..#{{ manifest.reference_pins | length }}) y swatches CIELAB.</p>
+          <h2 class="section-title">6. Board Mathematical Contact Sheet</h2>
+          <p class="section-subtitle">Cross-referenced visual moodboard (#1..#{{ manifest.reference_pins | length }}) with CIELAB HEX swatches.</p>
         </div>
         <span class="pill">contact_sheet.jpg</span>
       </div>
@@ -1083,7 +1083,7 @@
     </section>
   </main>
 
-  <div class="toast" id="toast">¡Copiado!</div>
+  <div class="toast" id="toast">Copied!</div>
   <script>
     const manifestData = {{ manifest_json | safe }};
     const payloadVersions = {{ payload_versions_json | safe }};
@@ -1099,7 +1099,7 @@
 
     function copyText(val) {
       navigator.clipboard.writeText(val);
-      showToast('Copiado: ' + val.slice(0, 42));
+      showToast('Copied: ' + val.slice(0, 42));
     }
 
     function switchSimTab(tabId, btnEl) {
@@ -1111,7 +1111,7 @@
 
     function selectPayloadTab(key, btnEl) {
       activePayloadKey = key;
-      document.getElementById('current-payload-label').textContent = 'Archivo activo: ' + key;
+      document.getElementById('current-payload-label').textContent = 'Active file: ' + key;
       const content = (key === 'visual-identity.json')
         ? JSON.stringify(manifestData, null, 2)
         : (payloadVersions[key] || '');
@@ -1136,7 +1136,7 @@
       a.download = activePayloadKey;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Descargado: ' + activePayloadKey);
+      showToast('Downloaded: ' + activePayloadKey);
     }
 
     function updateColorToken(cssVar, jsonKey, newHex) {
@@ -1158,8 +1158,8 @@
       const pill = document.getElementById('mode-pill');
       const btn = document.getElementById('compare-btn');
       if (isGenericMode) {
-        pill.textContent = 'MODO ANTES: IA Genérica (Indigo SaaS)';
-        btn.textContent = 'Restaurar Identidad Pin2Brand';
+        pill.textContent = 'BEFORE MODE: Generic AI (Indigo SaaS)';
+        btn.textContent = 'Restore Pin2Brand Identity';
       } else {
         pill.textContent = manifestData.frontend_ui_rules.aesthetic_archetype;
         btn.textContent = 'Switch Global Theme: Generic AI vs Pin2Brand';
@@ -1174,7 +1174,7 @@
       a.download = 'visual-identity.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Descargado visual-identity.json');
+      showToast('Downloaded visual-identity.json');
     }
 
     // Auto-crop each pin thumbnail from contact_sheet.jpg onto its canvas (works both locally and on GitHub Pages!)

@@ -16,7 +16,7 @@
   - Display: `'Fraunces'` (`800`, `uppercase`, tracking `-0.02em`)
   - Section: `'Bebas Neue'` (`400`, `uppercase`)
   - Body: `'Plus Jakarta Sans'` | Mono: `'Space Mono'`
-  - Import URL: `https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Bebas+Neue:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@400;600;700;800&display=swap`
+  - Import URL: `https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap`
 - **Geometry:**
   - Border: `2px solid #9B3822`
   - Shadow: `4px 4px 0px #14110F`
@@ -32,7 +32,7 @@
 
 
 ## 3. Extracted Real Assets & Collaborative AI Visual Ledger
-- **Shape Language:** `angular` (angularity `0.857`)
+- **Shape Language:** `angular` (angularity `0.904`)
 - **Real Grain Overlay:** `assets/texture_grain.png` (opacity `0.28`)
 - **Real Motif Pattern SVG:** `assets/pattern_motifs.svg` (4 traced silhouettes)
 

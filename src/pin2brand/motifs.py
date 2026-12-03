@@ -263,8 +263,8 @@ def _trace_motif_from_pin(
     # Simplify closed contour by splitting at farthest point from start
     p0 = contour[0]
     farthest_i = max(range(1, len(contour)), key=lambda i: math.hypot(contour[i][0] - p0[0], contour[i][1] - p0[1]))
-    half1 = _rdp_simplify(contour[: farthest_i + 1], epsilon=1.6)
-    half2 = _rdp_simplify(contour[farthest_i:] + [p0], epsilon=1.6)
+    half1 = _rdp_simplify(contour[: farthest_i + 1], epsilon=2.1)
+    half2 = _rdp_simplify(contour[farthest_i:] + [p0], epsilon=2.1)
     poly = half1[:-1] + half2[:-1]
     if len(poly) < 4:
         return None
@@ -288,7 +288,6 @@ def _trace_motif_from_pin(
         math.hypot(norm_pts[(i + 1) % len(norm_pts)][0] - norm_pts[i][0], norm_pts[(i + 1) % len(norm_pts)][1] - norm_pts[i][1])
         for i in range(len(norm_pts))
     )
-    # Shoelace area in normalized 100x100 space
     shoelace = abs(
         sum(
             norm_pts[i][0] * norm_pts[(i + 1) % len(norm_pts)][1]
@@ -303,11 +302,24 @@ def _trace_motif_from_pin(
     fg_rgb = arr[comp].mean(axis=0)
     fill_hex = _rgb_to_hex((int(fg_rgb[0]), int(fg_rgb[1]), int(fg_rgb[2])))
 
-    path_d = (
-        f"M {norm_pts[0][0]} {norm_pts[0][1]} "
-        + " ".join(f"L {x} {y}" for x, y in norm_pts[1:])
-        + " Z"
-    )
+    # Emit smooth midpoint quadratic Bezier curves (Q) for organic/mixed silhouettes, crisp polygons for sharp angular marks
+    n_pts = len(norm_pts)
+    if angularity < 0.80 and n_pts >= 5:
+        mid_x0 = round((norm_pts[-1][0] + norm_pts[0][0]) * 0.5, 1)
+        mid_y0 = round((norm_pts[-1][1] + norm_pts[0][1]) * 0.5, 1)
+        segs = [f"M {mid_x0} {mid_y0}"]
+        for i in range(n_pts):
+            cx, cy = norm_pts[i]
+            nx, ny = norm_pts[(i + 1) % n_pts]
+            mx, my = round((cx + nx) * 0.5, 1), round((cy + ny) * 0.5, 1)
+            segs.append(f"Q {cx} {cy} {mx} {my}")
+        path_d = " ".join(segs) + " Z"
+    else:
+        path_d = (
+            f"M {norm_pts[0][0]} {norm_pts[0][1]} "
+            + " ".join(f"L {x} {y}" for x, y in norm_pts[1:])
+            + " Z"
+        )
 
     svg_name = f"motif_{motif_num:02d}.svg"
     svg_path = assets_dir / svg_name

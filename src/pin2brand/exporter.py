@@ -139,27 +139,27 @@ def _build_simulator_copy(manifest: VisualIdentityManifest) -> dict:
         tags = ", ".join(pin.visual_tags[:3]) if pin and pin.visual_tags else kws[i]
         items.append(
             {
-                "tag": f"Selección #{i + 1:02d}",
+                "tag": f"Selection #{i + 1:02d}",
                 "name": f"{kws[i].upper()} SIGNATURE",
-                "desc": f"Pieza de ejemplo inspirada en el Pin #{pin.id[-4:] if pin else i + 1}: {tags}.",
+                "desc": f"Sample tile inspired by Pin #{pin.id[-4:] if pin else i + 1}: {tags}.",
                 "price": "$00.00",
             }
         )
 
     first_pin = pins[0] if pins else None
     return {
-        "nav": ["COLECCIÓN", "HISTORIA", "CONTACTO"],
-        "nav_cta": "EXPLORAR",
+        "nav": ["COLLECTION", "STORY", "CONTACT"],
+        "nav_cta": "EXPLORE",
         "hero_pill": " • ".join(k.upper() for k in kws[:3]),
         "hero_title": manifest.project_name.upper(),
         "hero_copy": manifest.brand_essence_summary,
-        "hero_cta": "Ver colección",
+        "hero_cta": "View Collection",
         "products": items,
-        "item_cta": "Agregar",
-        "checkout_cta": "Confirmar pedido",
-        "order_id": "ORDEN #001",
-        "loyalty_title": f"CLUB {manifest.project_name.upper()}",
-        "loyalty_hint": "¡Completa tu colección para desbloquear la edición limitada!",
+        "item_cta": "Add to Cart",
+        "checkout_cta": "Confirm Order",
+        "order_id": "ORDER #001",
+        "loyalty_title": f"{manifest.project_name.upper()} CLUB",
+        "loyalty_hint": "Complete your stamp card to unlock the limited edition!",
         "poster_tagline": " • ".join(k.upper() for k in kws[:3]),
         "ticket_sub": manifest.frontend_ui_rules.aesthetic_archetype.upper(),
         "motif_pin": "#1",

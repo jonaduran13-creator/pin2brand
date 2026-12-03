@@ -307,3 +307,21 @@ def test_real_assets_and_collaborative_ai_ledger(tmp_path: Path) -> None:
     assert "gemini-4-neon" in agents_md
     assert "claude-sonnet" in html
     assert "assets/texture_grain.png" in html
+
+    # Reject empty/trivial observations
+    with pytest.raises(ValueError, match="cannot be empty"):
+        append_observation_to_board(board_dir, author="", what_i_see="Valid description text")
+    with pytest.raises(ValueError, match="at least 5 characters"):
+        append_observation_to_board(board_dir, author="agent", what_i_see="ok")
+
+
+def test_google_fonts_url_uses_only_supported_weights() -> None:
+    """Ensure single-weight families like Bebas Neue never get unsupported :wght@600;800 (which causes HTTP 400)."""
+    from pin2brand.synthesizer import _build_google_fonts_url
+
+    url = _build_google_fonts_url(["Fraunces", "Bebas Neue", "Plus Jakarta Sans", "Space Mono", "Alfa Slab One"])
+    assert "family=Bebas+Neue&" in url
+    assert "Bebas+Neue:wght@" not in url
+    assert "Alfa+Slab+One:wght@" not in url
+    assert "family=Space+Mono:wght@400;700" in url
+    assert "family=Fraunces:wght@400;600;700;800" in url

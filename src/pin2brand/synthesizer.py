@@ -98,13 +98,46 @@ def _select_diverse_sample_indices(report: BoardMathReport, limit: int = 6) -> l
     return selected
 
 
+# Known Google Fonts supported weights (empty string = single-weight family; never request unsupported weights or Google Fonts returns HTTP 400)
+GOOGLE_FONT_WEIGHTS: dict[str, str] = {
+    "Alfa Slab One": "",
+    "Anton": "",
+    "Bebas Neue": "",
+    "Instrument Serif": "",
+    "Fraunces": "400;600;700;800",
+    "Plus Jakarta Sans": "400;500;600;700;800",
+    "Space Mono": "400;700",
+    "IBM Plex Mono": "400;500;600;700",
+    "JetBrains Mono": "400;500;700",
+    "Syne": "400;600;700;800",
+    "Space Grotesk": "400;500;600;700",
+    "DM Sans": "400;500;700",
+    "Inter": "400;500;600;700",
+    "Playfair Display": "400;600;700",
+    "Oswald": "400;500;700",
+    "Bricolage Grotesque": "400;600;700;800",
+    "Outfit": "400;500;600;700",
+    "Work Sans": "400;500;600;700",
+    "Cormorant Garamond": "400;600;700",
+}
+
+
 def _build_google_fonts_url(families: list[str]) -> str:
+    """Build a valid Google Fonts CSS2 URL using only weights each family actually supports."""
     unique: list[str] = []
     for fam in families:
         cleaned = fam.strip()
         if cleaned and cleaned not in unique:
             unique.append(cleaned)
-    query = "&".join(f"family={quote_plus(f)}:wght@400;600;700;800" for f in unique)
+    parts: list[str] = []
+    for fam in unique:
+        weights = GOOGLE_FONT_WEIGHTS.get(fam, "")
+        encoded = quote_plus(fam)
+        if weights:
+            parts.append(f"family={encoded}:wght@{weights}")
+        else:
+            parts.append(f"family={encoded}")
+    query = "&".join(parts)
     return f"https://fonts.googleapis.com/css2?{query}&display=swap"
 
 
@@ -951,6 +984,14 @@ def _reconcile_manifest_pins(
     manifest.frontend_ui_rules.border_style = _sanitize_css_declaration_value(
         manifest.frontend_ui_rules.border_style, f"1px solid {manifest.color_system.text_primary.hex}"
     )
+    manifest.typography.google_fonts_import_url = _build_google_fonts_url(
+        [
+            manifest.typography.display_heading.family_recommended,
+            manifest.typography.section_heading.family_recommended,
+            manifest.typography.body_copy.family_recommended,
+            manifest.typography.monospace_accent.family_recommended,
+        ]
+    )
     return manifest
 
 
@@ -1143,6 +1184,13 @@ def append_observation_to_board(
     """Append a signed AI visual observation to a pin (1-based) or whole board and re-export all artifacts."""
     from .exporter import export_brand_kit
 
+    clean_author = author.strip()
+    clean_saw = what_i_see.strip()
+    if not clean_author:
+        raise ValueError("Observation `author` cannot be empty.")
+    if len(clean_saw) < 5:
+        raise ValueError("Observation `what_i_see` must be a meaningful description (at least 5 characters).")
+
     manifest_path = board_dir / "visual-identity.json"
     if not manifest_path.exists():
         raise FileNotFoundError(
@@ -1153,10 +1201,10 @@ def append_observation_to_board(
         manifest_path.read_text(encoding="utf-8")
     )
     obs = VisualObservation(
-        author=author.strip() or "unknown-agent",
+        author=clean_author,
         role=role.strip() or "art-direction",
         timestamp=datetime.now(timezone.utc).isoformat(),
-        what_i_see=what_i_see.strip(),
+        what_i_see=clean_saw,
         usable_elements=[u.strip() for u in (usable_elements or []) if u.strip()],
         avoid=[a.strip() for a in (avoid or []) if a.strip()],
     )

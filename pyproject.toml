@@ -1,6 +1,6 @@
 [project]
 name = "pin2brand"
-version = "0.2.0"
+version = "0.3.0"
 description = "Pinterest & Moodboard Visual Identity Compiler for Front-End Coding Agents and Generative AI"
 readme = "README.md"
 license = { text = "MIT" }
@@ -48,6 +48,11 @@ playwright = [
 dev = [
     "pytest>=8.3.0",
 ]
+
+[project.urls]
+Homepage = "https://jonaduran13-creator.github.io/pin2brand/"
+Repository = "https://github.com/jonaduran13-creator/pin2brand"
+Issues = "https://github.com/jonaduran13-creator/pin2brand/issues"
 
 [project.scripts]
 pin2brand = "pin2brand.cli:app"
